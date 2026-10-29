@@ -1,0 +1,44 @@
+# FAQ
+
+**Is it really lossless?**
+Yes, to the byte, not just the pixels. `pja x` gives back the very file
+you compressed, metadata and all. `pja a` checks it before writing, and
+`pja x` checks the size and a BLAKE3 hash before writing.
+
+**Can I open a `.pja` made on another computer?**
+Yes. The streams are the same bytes on Linux, macOS and Windows, 32 or 64
+bits, with or without assembly, with any number of threads; CI compares
+them on all six platforms.
+
+**What if a file is not a JPEG PJA understands?**
+It still goes through, with a model for raw bytes, and `pja a` tells you
+why. A file that would not get smaller is stored as it is: a `.pja` is
+never more than 52 bytes larger than its original.
+
+**What happens with a damaged `.pja`?**
+`pja x` refuses it and writes nothing. With `--keep-corrupt` it keeps what
+it decoded as `NAME.corrupt`.
+
+**`--fast` or not?**
+`--fast` is about 1.75 times as fast and 1.7% larger. It is still smaller
+than packJPG. Extracting needs no switch.
+
+**How many threads does it use?**
+All processors, up to 8, unless you pass `-th N`. Several files run at
+once; a big image is also split into bands. Before 0.0.8 the Linux and
+macOS builds used one thread by default.
+
+**Does it read packJPG's `.pjg` files?**
+No. PJA's format is its own; packJPG is only the yardstick it is measured
+against ([[Compared with packJPG|Compared-with-packJPG]]).
+
+**Does it encrypt?**
+No. Use a tool made for that.
+
+**macOS says the program cannot be opened.**
+The binaries are not signed: run `xattr -d com.apple.quarantine pja` once
+([[Installing]]).
+
+**On Windows, `pja a *.jpg` said "Unable to open file" before 0.0.7.**
+Windows shells do not expand wildcards for programs; since 0.0.7 `pja`
+does it itself.

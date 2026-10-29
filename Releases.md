@@ -1,0 +1,17 @@
+# Releases
+
+Every release, its binaries and their checksums are on the
+[releases page](https://github.com/YadeWira/PJA/releases). Newest first:
+
+| version | date | what changed |
+|---|---|---|
+| [0.0.8](https://github.com/YadeWira/PJA/releases/tag/v0.0.8) | 2026-10-29 | the command takes Photoshop's progressive JPEGs; it uses every processor on Linux and macOS (it ran one thread there unless `-th` was given) |
+| [0.0.7](https://github.com/YadeWira/PJA/releases/tag/v0.0.7) | 2026-10-28 | wildcards on Windows; the 32-bit Windows build runs on XP; binaries for six platforms in every release |
+| [0.0.6](https://github.com/YadeWira/PJA/releases/tag/v0.0.6) | 2026-10-28 | plugin: `pjalsx`, subsampled JPEG-LS; CI on six platforms |
+| [0.0.5](https://github.com/YadeWira/PJA/releases/tag/v0.0.5) | 2026-10-26 | plugin: `pjall`, lossless JPEG |
+| [0.0.4](https://github.com/YadeWira/PJA/releases/tag/v0.0.4) | 2026-10-26 | plugin: `pjax` takes only the files that pay for it |
+| [0.0.3](https://github.com/YadeWira/PJA/releases/tag/v0.0.3) | 2026-10-26 | plugin: `pjax`, the JPEGs that need stream version 6 (superseded by 0.0.4) |
+| [0.0.2](https://github.com/YadeWira/PJA/releases/tag/v0.0.2) | 2026-10-25 | JPEGs inside JPEGs (MPO, thumbnails, Ultra HDR), 12-bit and lossless JPEG, DNL, subsampled JPEG-LS; the `.pja` keeps the extension |
+| 0.0.1 | 2026-10-23 | the first codec and the zpaq-std plugin (`pja`, `pjals`), frozen |
+
+A `.pja` from any version opens with every later one.
