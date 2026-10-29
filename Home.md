@@ -19,7 +19,7 @@ checks the size and the BLAKE3 hash the `.pja` carries.
 - [[Installing]]: the release binaries for each platform, and checking them
 - [[Using pja|Using-pja]]: commands, switches, examples
 - [[What PJA handles|What-PJA-handles]]: which JPEGs and JPEG-LS files, and what goes as bytes
-- [[Compared with packJPG|Compared-with-packJPG]]: size and speed
+- [[Benchmarks]]: size and speed against packJPG and Aqueous
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]: PJA inside zpaq archives
 - [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests

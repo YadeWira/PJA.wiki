@@ -3,7 +3,7 @@
 - [[Installing]]
 - [[Using pja|Using-pja]]
 - [[What PJA handles|What-PJA-handles]]
-- [[Compared with packJPG|Compared-with-packJPG]]
+- [[Benchmarks]]
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]
 - [[Platforms]]
 - [[Building]]
