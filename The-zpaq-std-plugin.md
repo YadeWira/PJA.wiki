@@ -88,6 +88,15 @@ back without the plugin, plain zpaq 7.15 included
 ([doc/CODEC.md](https://github.com/YadeWira/PJA/blob/main/doc/CODEC.md)
 has the sets).
 
+## Threads (0.5.1)
+
+zpaq-std spreads its threads across files, so each plugin call used one
+thread, and a few large files (a camera's MPO of 10 MB) left the rest
+idle. A zpaq-std that calls the optional export `zpaqstd_threads_v1(n)`
+with its number of threads lets each call take n / (the calls running)
+for its file's bands: four such MPO compress about twice as fast and
+extract 2.6 times as fast, with the same streams.
+
 ## Building it
 
 `pas/plugin/build.sh DIR` builds `pja.so`, `pja.dll` and, with `PPC386`
