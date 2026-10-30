@@ -14,7 +14,7 @@ not there):
   64-bit 7-Zip, 32-bit for 32-bit;
 - Linux and macOS: next to `7z` and `7z.so`, 7-Zip 23 or later (not p7zip).
 
-`7z i` then lists ` 1  ED     37F01 PJA`, and
+`7z i` then lists `37F02 PJA` (and `37F01 PJA1`, 0.2.0's method, for its archives), and
 
 ```sh
 7z a -m0=PJA -m1=LZMA2 photos.7z photos/     # 7-Zip
@@ -24,22 +24,23 @@ not there):
 
 PJA works as a filter: it finds the JPEG and JPEG-LS files in the solid
 block, recompresses them, and hands every other byte to LZMA2 or zstd,
-which then match what PJA alone cannot: EXIF blocks, other files, and one
-image saved several times (progressive or not, with or without restarts),
-which PJA turns into the same coefficient stream. **Extracting needs the plugin too.**
+which match what PJA leaves (EXIF blocks, other files). PJA's own data
+goes into the archive by a second stream, with what repeats between files
+taken out (one image saved several times, progressive or not, gives the
+same coefficients). **Extracting needs the plugin too.**
 
-| set | 7-Zip + PJA + LZMA2 | Aqueous | `pja` alone |
+| set | 7-Zip + PJA | Aqueous | `pja` alone |
 |---|---|---|---|
-| 151 photos | **72.60%** | 80.46% | 72.61% |
-| 78 JPEGs of every kind | **66.90%** | 71.91% | 70.39% |
-| 6 MPO | **73.40%** | 78.94% | 73.38% |
-| 244 arithmetic-coded | **17.37%** | 85.71% | 74.59% |
-| 640 generated (12 images, many encodings) | **16.52%** | 33.96% | 73.73% |
+| 151 photos | **72.57%**, 10.9 / 5.6 s | 80.46%, 2.3 / 0.7 s | 72.61%, 10.8 / 5.3 s |
+| 78 JPEGs of every kind | **66.86%** | 71.91% | 70.39% |
+| 6 MPO | **73.39%** | 78.94% | 73.38% |
+| 244 arithmetic-coded | **17.25%** | 85.71% | 74.59% |
+| 640 generated (12 images, many encodings) | **16.40%** | 33.96% | 73.73% |
 
 Speeds and the rest of the numbers: [doc/LIBRARY.md](https://github.com/YadeWira/PJA/blob/main/doc/LIBRARY.md).
-The method ID is provisional (`03 7F 01`, 7-Zip's experimental one)
-until 7-Zip assigns PJA its own; archives written with it will keep
-opening.
+The method IDs are provisional (in 7-Zip's slot for an experimental
+method) until 7-Zip assigns PJA its own; archives written with them will
+keep opening.
 
 ## A C library
 
