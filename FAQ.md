@@ -20,8 +20,10 @@ never more than 52 bytes larger than its original.
 it decoded as `NAME.corrupt`.
 
 **`--fast` or not?**
-`--fast` is about 1.75 times as fast and 1.7% larger. It is still smaller
-than packJPG. Extracting needs no switch.
+Since 0.1.0 it changes nothing: the model `pja a` uses (stream version 7)
+is faster than the old fast model and smaller than the old full one.
+`--fast` is still accepted, so older scripts keep working, and `pja x`
+reads what every version wrote.
 
 **How many threads does it use?**
 All processors, up to 8, unless you pass `-th N`. Several files run at

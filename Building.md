@@ -1,14 +1,20 @@
 # Building
 
-All it needs is FreePascal 3.2 (and Python 3 for the tests' source
-guards).
+It needs FreePascal 3.2 and a C compiler, gcc or clang (and Python 3 for
+the tests' source guards).
 
 ```sh
 git clone https://github.com/YadeWira/PJA.git
 cd PJA/pas
-fpc -O3 -dPJA_FAST pjacli.pas -opja       # the command
-cd .. && ./run_tests.sh                    # every test
+./build_c.sh build/c                               # the C part
+fpc -O3 -dPJA_FAST -Fobuild/c pjacli.pas -opja     # the command
+cd .. && ./run_tests.sh                            # every test
 ```
+
+The C part is stream version 7's model (`pjav7c.c`) and the work around it
+(`pjasysc.c`: BLAKE3 chunks, Huffman scans). It calls no library, so
+`build_c.sh` works the same with a cross compiler: `CC=x86_64-w64-mingw32-gcc`,
+`CC=i686-w64-mingw32-gcc`, `CC="gcc -m32"`. The zpaq-std plugin has no C.
 
 `-dPJA_FAST` turns off range and overflow checks in the models and
 encoders, where they cost 2.3x. The JPEG and JPEG-LS decoders keep their
@@ -22,10 +28,11 @@ Pascal versions, which give the same results.
 
 Cross-compiled from Linux:
 
-- **64-bit:** `fpc -Twin64 -Px86_64 -O3 -dPJA_FAST pjacli.pas`, with the
+- **64-bit:** the C part with `CC=x86_64-w64-mingw32-gcc`, then
+  `fpc -Twin64 -Px86_64 -O3 -dPJA_FAST -Fo<c dir> pjacli.pas`, with the
   units FreePascal ships.
-- **32-bit:** an `i386-win32` cross compiler built from FreePascal's
-  sources.
+- **32-bit:** `CC=i686-w64-mingw32-gcc`, and an `i386-win32` cross
+  compiler built from FreePascal's sources.
 
 `pas/tests/windows_pkg.sh DIR` builds a test package; `windows.ps1`, run on
 Windows, checks that it writes the very same `.pja` files as Linux.

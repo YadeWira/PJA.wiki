@@ -6,7 +6,7 @@ for byte**. It is written in FreePascal with some x86-64 assembly, with no
 C and no libraries, and runs on Linux, macOS and Windows (XP and later).
 
 ```sh
-pja a photo.jpg          # -> photo.pja, about 25% smaller
+pja a photo.jpg          # -> photo.pja, about 27% smaller
 pja x photo.pja          # -> photo.jpg, the same file byte for byte
 ```
 

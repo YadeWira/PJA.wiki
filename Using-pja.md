@@ -11,7 +11,6 @@ pja list FILE...            what each .pja holds: original size, stored size, ha
 ```sh
 pja a photo.jpg                     # photo.pja next to it
 pja a *.jpg --output-dir=packed     # many files into a folder
-pja a --fast big/*.jpg              # the fast model: ~1.75x as fast, ~1.7% larger
 pja x packed/*.pja -o restored/     # back, into another folder
 pja list packed/*.pja               # sizes and hashes, without extracting
 pja a -th 2 photos/*.jpg            # at most two threads
@@ -28,7 +27,7 @@ does it for a program): `pja a photos\*.jpg` works there too.
 | `--output-dir=DIR` | output directory |
 | `-f`, `--force` | replace an existing output (only with something that verified) |
 | `-th N`, `--threads=N` | threads; by default the processors, up to 8 |
-| `--fast` | `a`: the fast model for JPEGs; `x` needs no switch |
+| `--fast` | `a`: accepted for older scripts; changes nothing since 0.1.0 |
 | `--no-verify` | `a`: skip decompressing the stream before writing (about twice as fast) |
 | `--max-output=SIZE` | `x`: refuse an original declared above SIZE (`256M` by default; `0` = no limit) |
 | `--keep-corrupt` | `x`: keep an output that does not verify as `NAME.corrupt` |

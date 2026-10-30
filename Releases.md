@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.1.0](https://github.com/YadeWira/PJA/releases/tag/v0.1.0) | 2026-10-29 | stream version 7, its model in C: 3.1% smaller than 0.0.8 on photos and about 1.6 times as fast; `--fast` changes nothing now; the plugin is the same, but its exported names carry the underscore macOS looks for |
 | [0.0.8](https://github.com/YadeWira/PJA/releases/tag/v0.0.8) | 2026-10-29 | the command takes Photoshop's progressive JPEGs; it uses every processor on Linux and macOS (it ran one thread there unless `-th` was given) |
 | [0.0.7](https://github.com/YadeWira/PJA/releases/tag/v0.0.7) | 2026-10-28 | wildcards on Windows; the 32-bit Windows build runs on XP; binaries for six platforms in every release |
 | [0.0.6](https://github.com/YadeWira/PJA/releases/tag/v0.0.6) | 2026-10-28 | plugin: `pjalsx`, subsampled JPEG-LS; CI on six platforms |
