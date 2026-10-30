@@ -13,9 +13,9 @@ command: `pja-VERSION-zpaqstd-plugin-PLATFORM` (`pja.so`, `pja.dylib` or
 `pja-VERSION-zpaqstd.tar.gz` has the plugin's sources as zpaq-std vendors
 them, with build instructions in its `VENDOR.md`.
 
-## Five codecs in one file
+## Ten codecs in one file
 
-zpaq-std tries them in this order:
+zpaq-std tries the first five in this order (the z codecs below):
 
 | codec | takes |
 |---|---|
@@ -28,6 +28,19 @@ zpaq-std tries them in this order:
 Each codec recognises its files by their bytes; zpaq-std decodes every
 block before writing it.
 
+## The z codecs (0.4.0)
+
+Each of the five has a z twin: `pjaz`, `pjalsz`, `pjaxz`, `pjallz`,
+`pjalsxz`. A z codec takes the same files and writes the same streams;
+what changes is the block. zpaq-std passes the streams of a block's files
+through an LZ77 (zpaq's `-m1`) whose matches reach back into the files
+before, so what files share is stored once: the same image saved
+progressive and baseline, or with and without restarts, gives the same
+coefficients. zpaq-std uses a z codec for a block only when it comes out
+smaller. In zpaq-std: 244 arithmetic-coded JPEGs 71.3% -> 18.8%, 640
+generated variants 72.3% -> 17.9%; photos, corpus and MPO a little
+smaller, none larger.
+
 ## Any zpaq can extract the archive
 
 Every block carries the codec's decoder written in ZPAQL, zpaq's own
@@ -38,8 +51,8 @@ without the plugin. Several files may share a block.
 
 An archive written today has to open forever, so each codec's stream and
 ZPAQL never change under its name: `pja` and `pjals` are as 0.0.1 left
-them, `pjax` as 0.0.3, `pjall` as 0.0.5, `pjalsx` as 0.0.6. New formats
-come as new codecs.
+them, `pjax` as 0.0.3, `pjall` as 0.0.5, `pjalsx` as 0.0.6, the five z
+codecs as 0.4.0. New formats come as new codecs.
 
 Because of that, the plugin takes a little less than the `pja` command:
 Photoshop's progressive JPEGs (handled by the command since 0.0.8) and
@@ -58,6 +71,12 @@ build time only):
 | `pjax` | 57,709 bytes | the Huffman JPEGs of stream version 6 |
 | `pjall` | 30,508 bytes | lossless JPEG, 2 to 16 bits, through JPEG-LS's samples model |
 | `pjalsx` | 60,776 bytes | JPEG-LS whose components are of other sizes than the frame |
+| `pjaz`, `pjalsz`, `pjaxz`, `pjallz`, `pjalsxz` | 39,458, 32,984, 37,476, 18,003, 36,110 bytes | their codec's, after expanding the block's LZ77 |
+
+The z decoders are smaller than their codecs' although they do more: the
+compiler learnt, for programs not frozen yet, to build constants in fewer
+instructions and to put the most used variables where one instruction
+reaches them (from zpaq-std's issue #4).
 
 Their memory is sized for each block: the plugin tells zpaq-std how much
 the decoder will need for that file (2 MB for a small one, 16 MB for a

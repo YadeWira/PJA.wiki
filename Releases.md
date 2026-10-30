@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.4.0](https://github.com/YadeWira/PJA/releases/tag/v0.4.0) | 2026-10-30 | zpaq-std plugin: five z codecs (`pjaz`, `pjalsz`, `pjaxz`, `pjallz`, `pjalsxz`), LZ77 across a block's files (arithmetic-coded set 18.8%, generated 17.9% in zpaq-std); smaller ZPAQL decoders (pjaz 39,458 bytes); the command and libpja are 0.3.0's |
 | [0.3.0](https://github.com/YadeWira/PJA/releases/tag/v0.3.0) | 2026-10-30 | 7-Zip plugin as fast as the `pja` command: two streams (PJA's data skips LZMA2/zstd), dedup across files, a thread pool; 0.2.0's method stays as `PJA1`; fixed: about 19 MB lost per library call (a thread's kept models) |
 | [0.2.0](https://github.com/YadeWira/PJA/releases/tag/v0.2.0) | 2026-10-29 | libpja: PJA as a C library and a codec for 7-Zip and 7-Zip-zstd (`-m0=PJA -m1=LZMA2`), see [[Library and 7-Zip\|Library-and-7-Zip]] |
 | [0.1.0](https://github.com/YadeWira/PJA/releases/tag/v0.1.0) | 2026-10-29 | stream version 7, its model in C: 3.1% smaller than 0.0.8 on photos and about 1.6 times as fast; `--fast` changes nothing now; the plugin is the same, but its exported names carry the underscore macOS looks for |
