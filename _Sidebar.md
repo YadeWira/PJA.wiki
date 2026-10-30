@@ -5,6 +5,7 @@
 - [[What PJA handles|What-PJA-handles]]
 - [[Benchmarks]]
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]
+- [[Library and 7-Zip|Library-and-7-Zip]]
 - [[Platforms]]
 - [[Building]]
 - [[Source layout|Source-layout]]
