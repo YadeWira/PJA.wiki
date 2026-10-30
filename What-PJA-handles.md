@@ -15,6 +15,12 @@
   the table, data after the end, a DRI with no restart markers, and
   refinement scans whose EOB runs end sooner than libjpeg's, as
   Photoshop's progressive JPEGs do (since 0.0.8)
+- since 0.5.0, repaired and the repairs kept: restart markers numbered
+  wrong (Second Nature's slide shows) and stray bytes between a scan and
+  the next marker (Xara); `pja a` says `repaired: ...`
+- in 7-Zip (libpja), since 0.5.0: the JPEG tiles FlashPix, Picture It's and
+  PhotoDraw's `.mix` and TIFF keep without their tables, given the tables
+  their container keeps once
 
 **JPEG-LS**
 - 2 to 16 bits, lossless and near-lossless, every interleave mode

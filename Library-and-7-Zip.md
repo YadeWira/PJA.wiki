@@ -37,6 +37,11 @@ same coefficients). **Extracting needs the plugin too.**
 | 244 arithmetic-coded | **17.25%** | 85.71% | 74.59% |
 | 640 generated (12 images, many encodings) | **16.40%** | 33.96% | 73.73% |
 
+Since 0.5.0 it also takes the JPEGs that FlashPix, Picture It's and
+PhotoDraw's `.mix` and TIFF keep as tiles without their tables (the
+container keeps them once, apart): 34 such files of the sample corpus in
+one archive, 71.92% with 0.4.0, the same as plain LZMA2, and 59.55% now.
+
 Speeds and the rest of the numbers: [doc/LIBRARY.md](https://github.com/YadeWira/PJA/blob/main/doc/LIBRARY.md).
 The method IDs are provisional (in 7-Zip's slot for an experimental
 method) until 7-Zip assigns PJA its own; archives written with them will
