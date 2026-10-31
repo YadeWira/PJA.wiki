@@ -17,10 +17,13 @@
   Photoshop's progressive JPEGs do (since 0.0.8)
 - since 0.5.0, repaired and the repairs kept: restart markers numbered
   wrong (Second Nature's slide shows) and stray bytes between a scan and
-  the next marker (Xara); `pja a` says `repaired: ...`
+  the next marker (Xara); since 0.5.2, a scan that ends before its last
+  block, a download cut short included, read on as libjpeg
+  does (kept only when smaller than as bytes); `pja a` says `repaired: ...`
 - in 7-Zip (libpja), since 0.5.0: the JPEG tiles FlashPix, Picture It's and
   PhotoDraw's `.mix` and TIFF keep without their tables, given the tables
-  their container keeps once
+  their container keeps once; since 0.5.2, the standard tables when the
+  container keeps none (Konica's Q-Photo `.kqp`, `.pic`)
 
 **JPEG-LS**
 - 2 to 16 bits, lossless and near-lossless, every interleave mode
