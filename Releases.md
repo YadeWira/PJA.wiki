@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.5.3](https://github.com/YadeWira/PJA/releases/tag/v0.5.3) | 2026-10-31 | libpja's filter tries the standard tables when another file's tables do not fit a JPEG without tables (a Konica file after other tables in a solid block); the command and the zpaq-std plugin are 0.5.2's |
 | [0.5.2](https://github.com/YadeWira/PJA/releases/tag/v0.5.2) | 2026-10-31 | the command and libpja repair a scan that ends early, a download cut short included (a photo cut at 99%: 85.9% -> 61.1%); libpja gives the standard tables to JPEGs whose container keeps none (Konica's .kqp/.pic: raw -> 52-78%); the zpaq-std plugin is 0.5.1's |
 | [0.5.1](https://github.com/YadeWira/PJA/releases/tag/v0.5.1) | 2026-10-30 | zpaq-std plugin only: camera MPO go to `pjax` again (a detection estimate counted the second image twice); one verification per file instead of three; optional `zpaqstd_threads_v1(n)` threads a large file's bands (4 MPO: 27 -> 13 s to compress, 24 -> 9 s to extract) |
 | [0.5.0](https://github.com/YadeWira/PJA/releases/tag/v0.5.0) | 2026-10-30 | 7-Zip (libpja) takes the JPEG tiles FlashPix, `.mix` and TIFF keep without tables (34 files: 71.92% -> 59.55%); the command and libpja repair misnumbered RSTs and stray bytes before a marker, keeping the repairs; the zpaq-std plugin is 0.4.0's |
