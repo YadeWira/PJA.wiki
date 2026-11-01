@@ -2,8 +2,11 @@
 
 PJA recompresses **JPEG** and **JPEG-LS** files without loss: a photo
 shrinks by about a quarter, and `pja x` gives back the original **byte
-for byte**. It is written in FreePascal with some x86-64 assembly, with no
-C and no libraries, and runs on Linux, macOS and Windows (XP and later).
+for byte**. It is written in FreePascal, with the coefficient model's core in C and
+some x86-64 assembly, and no libraries; it runs on Linux, macOS and
+Windows (XP and later). PJA is the successor of
+[packJPG](https://github.com/YadeWira/packJPG): a new codec and format of
+its own, not compatible with `.pjg`.
 
 ```sh
 pja a photo.jpg          # -> photo.pja, about 27% smaller

@@ -31,8 +31,9 @@ once; a big image is also split into bands. Before 0.0.8 the Linux and
 macOS builds used one thread by default.
 
 **Does it read packJPG's `.pjg` files?**
-No. PJA's format is its own; packJPG is one of the yardsticks it is measured
-against ([[Benchmarks]]).
+No. PJA is packJPG's successor, but with a codec and format of its own;
+keep packJPG to extract old `.pjg` files. packJPG is also one of the
+yardsticks PJA is measured against ([[Benchmarks]]).
 
 **Does it encrypt?**
 No. Use a tool made for that.
