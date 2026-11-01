@@ -17,6 +17,18 @@ Nothing is written under an output's name unless it verified: `a`
 decompresses its own result and compares it with the input first, and `x`
 checks the size and the BLAKE3 hash the `.pja` carries.
 
+## The family
+
+PJA belongs to a family of recompressors that share that rule.
+
+| Sibling | Formats | Successor of |
+|---|---|---|
+| [PMPA](https://github.com/YadeWira/PMPA) | MPEG audio (MP1, MP2, MP3) | packMP3, packMP2 |
+| [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, HDR, TGA, PCX, ...) | packPNM |
+| [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | packPNG |
+| [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
+| **PJA** | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+
 ## Pages
 
 - [[Installing]]: the release binaries for each platform, and checking them
