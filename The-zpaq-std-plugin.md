@@ -13,7 +13,7 @@ command: `pja-VERSION-zpaqstd-plugin-PLATFORM` (`pja.so`, `pja.dylib` or
 `pja-VERSION-zpaqstd.tar.gz` has the plugin's sources as zpaq-std vendors
 them, with build instructions in its `VENDOR.md`.
 
-## Ten codecs in one file
+## Fourteen codecs in one file
 
 zpaq-std tries the first five in this order (the z codecs below):
 
@@ -41,6 +41,30 @@ smaller. In zpaq-std: 244 arithmetic-coded JPEGs 71.3% -> 18.8%, 640
 generated variants 72.3% -> 17.9%; photos, corpus and MPO a little
 smaller, none larger.
 
+## Stream version 7: pja7, pjax7 and their z (0.6.0)
+
+The `pja` command writes stream version 7 since 0.1.0: about 3% smaller
+and 1.6 times as fast as version 5, the one `pja` and `pjax`'s ZPAQL read.
+0.6.0 brings it to the plugin as four new codecs: `pja7` and `pjax7` take
+what `pja` and `pjax` take, and `pja7z` and `pjax7z` are their z twins.
+The plugin links version 7's C model for them. zpaq-std 2.1.0 uses them
+for `-sa` and `-sa:pja`; the names only show in listings and in `-sat`.
+
+Measured by zpaq-std through its whole path (`-sa -t8`), against its
+2.0.3:
+
+| set | 2.0.3 | with version 7 | |
+|---|---|---|---|
+| photos | 59,009,713 | 57,151,702 | -3.1% |
+| corpus | 23,290,117 | 22,739,830 | -2.4% |
+| MPO | 30,570,193 | 30,254,230 | -1.0% |
+| arithmetic-coded | 1,251,109 | 1,212,377 | -3.1% |
+| generated | 3,183,477 | 3,099,865 | -2.6% |
+
+Writing 1.3 to 1.6 times as fast, extracting 1.2 to 1.6 times, and plain
+zpaq 7.15 extracts 1.5 to 1.6 times as fast with the new ZPAQL (photos
+191 -> 121 s).
+
 ## Any zpaq can extract the archive
 
 Every block carries the codec's decoder written in ZPAQL, zpaq's own
@@ -52,7 +76,8 @@ without the plugin. Several files may share a block.
 An archive written today has to open forever, so each codec's stream and
 ZPAQL never change under its name: `pja` and `pjals` are as 0.0.1 left
 them, `pjax` as 0.0.3, `pjall` as 0.0.5, `pjalsx` as 0.0.6, the five z
-codecs as 0.4.0. New formats come as new codecs.
+codecs as 0.4.0, `pja7`, `pjax7`, `pja7z` and `pjax7z` as 0.6.0.
+New formats and new models come as new codecs.
 
 Because of that, the plugin takes a little less than the `pja` command:
 Photoshop's progressive JPEGs (handled by the command since 0.0.8) and
@@ -72,11 +97,15 @@ build time only):
 | `pjall` | 30,508 bytes | lossless JPEG, 2 to 16 bits, through JPEG-LS's samples model |
 | `pjalsx` | 60,776 bytes | JPEG-LS whose components are of other sizes than the frame |
 | `pjaz`, `pjalsz`, `pjaxz`, `pjallz`, `pjalsxz` | 39,458, 32,984, 37,476, 18,003, 36,110 bytes | their codec's, after expanding the block's LZ77 |
+| `pja7`, `pjax7`, `pja7z`, `pjax7z` | 35,104, 35,211, 35,829, 35,987 bytes | stream version 7, and their z |
 
 The z decoders are smaller than their codecs' although they do more: the
 compiler learnt, for programs not frozen yet, to build constants in fewer
 instructions and to put the most used variables where one instruction
-reaches them (from zpaq-std's issue #4).
+reaches them (from zpaq-std's issue #4). Version 7's decoder came out at
+71,052 bytes that way, over ZPAQL's 65,535; for it the compiler also lets
+functions that never call one another share their variables' places, and
+drops a few redundant instructions: 35,104 bytes.
 
 Their memory is sized for each block: the plugin tells zpaq-std how much
 the decoder will need for that file (2 MB for a small one, 16 MB for a
