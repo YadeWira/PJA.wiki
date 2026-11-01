@@ -1,6 +1,6 @@
 # PJA
 
-PJA (packJPG Algorithm) recompresses **JPEG** and **JPEG-LS** files without loss: a photo
+**PJA** (**packJPG Algorithm**) recompresses **JPEG** and **JPEG-LS** files without loss: a photo
 shrinks by about a quarter, and `pja x` gives back the original **byte
 for byte**. It is written in FreePascal, with the coefficient model's core in C and
 some x86-64 assembly, and no libraries; it runs on Linux, macOS and
