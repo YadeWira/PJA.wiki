@@ -1,7 +1,8 @@
 # Building
 
-It needs FreePascal 3.2 and a C compiler, gcc or clang (and Python 3 for
-the tests' source guards).
+It needs FreePascal 3.2 and a C compiler, clang or gcc (and Python 3 for
+the tests' source guards). clang's code is about 8% faster, with the
+same bytes: the releases use it (`CC=clang ./build_c.sh build/c`).
 
 ```sh
 git clone https://github.com/YadeWira/PJA.git
@@ -14,7 +15,8 @@ cd .. && ./run_tests.sh                            # every test
 The C part is stream version 7's model (`pjav7c.c`) and the work around it
 (`pjasysc.c`: BLAKE3 chunks, Huffman scans). It calls no library, so
 `build_c.sh` works the same with a cross compiler: `CC=x86_64-w64-mingw32-gcc`,
-`CC=i686-w64-mingw32-gcc`, `CC="gcc -m32"`. The zpaq-std plugin has no C.
+`CC=i686-w64-mingw32-gcc`, `CC="gcc -m32"`, `CC="clang -m32"`. The zpaq-std
+plugin links the same C since 0.6.0.
 
 `-dPJA_FAST` turns off range and overflow checks in the models and
 encoders, where they cost 2.3x. The JPEG and JPEG-LS decoders keep their
