@@ -11,7 +11,8 @@ not there):
 
 - Windows: next to `7z.exe`, for [7-Zip](https://7-zip.org) or
   [7-Zip-zstd](https://github.com/mcmilk/7-Zip-zstd), 64-bit library for
-  64-bit 7-Zip, 32-bit for 32-bit;
+  64-bit 7-Zip, 32-bit for 32-bit (the other one gives "Codec Load Error:
+  ... is not a valid Win32 application");
 - Linux and macOS: next to `7z` and `7z.so`, 7-Zip 23 or later (not p7zip).
 
 `7z i` then lists `37F02 PJA` (and `37F01 PJA1`, 0.2.0's method, for its archives), and

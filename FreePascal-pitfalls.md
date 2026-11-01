@@ -29,4 +29,10 @@ Rules learned while writing PJA, all measured and none obvious. The first two ar
 - **A global written from several threads costs more than it seems.** The
   cost accounting wrote one per coefficient from every band thread; the cache
   line bouncing between cores made each band three times slower.
-
+- **In a DLL, FPC 3.2.2's heap can delete its own lock.** It counts the
+  threads using it, the one that loaded the DLL first, and deletes `heap_lock`
+  when the count comes back to zero. 7-Zip's file manager loads codecs from a
+  short-lived thread: once it ended, the next block freed by a thread other than
+  its owner (every new thread frees one) entered a deleted critical section, and
+  7zFM crashed testing a PJA archive (up to 0.6.1). Since 0.6.2 the Windows
+  libraries use the process heap (`pas/pjaheap.pas`, first in their uses).
