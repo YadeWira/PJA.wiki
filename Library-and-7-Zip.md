@@ -23,6 +23,14 @@ not there):
 7z x photos.7z
 ```
 
+**From 7-Zip's window:** in *Add to archive* (archive format `7z`), write
+`0=PJA 1=LZMA2` in **Parameters** (7-Zip-zstd: `0=PJA 1=zstd`). `0=PJA`
+alone also works (a tip from maadjordan), but then nothing comes after PJA
+in the chain: every byte that is not a JPEG (other files, EXIF) is stored
+as it is. Measured with two JPEGs and a 120 KB text file: 126 KB with
+`0=PJA`, 52 KB with `0=PJA 1=LZMA2`, 55 KB with LZMA2 alone. Extracting or
+testing from the window needs nothing but the plugin in `Codecs`.
+
 PJA works as a filter: it finds the JPEG and JPEG-LS files in the solid
 block, recompresses them, and hands every other byte to LZMA2 or zstd,
 which match what PJA leaves (EXIF blocks, other files). PJA's own data
