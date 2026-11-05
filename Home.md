@@ -47,3 +47,5 @@ The repository's own documents go deeper: [CLI.md](https://github.com/YadeWira/P
 command), [CODEC.md](https://github.com/YadeWira/PJA/blob/main/doc/CODEC.md) (the codec, everything measured and
 tried), [FORMAT.md](https://github.com/YadeWira/PJA/blob/main/doc/FORMAT.md) (the `.pja` file) and
 [POLICY.md](https://github.com/YadeWira/PJA/blob/main/doc/POLICY.md).
+
+The formats are stable since 0.9.0: what is fixed, and what may still come, is in [doc/STABILITY.md](https://github.com/YadeWira/PJA/blob/main/doc/STABILITY.md).
