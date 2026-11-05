@@ -36,20 +36,20 @@ Same files, same streams.
 |---|---|---|---|
 | JPEG (Huffman or arithmetic) | `pja` (stream v5, ZPAQL not optimized) | `pja7` (stream v7, ZPAQL `opt=2`) | a new name, from the improved compiler |
 | JPEG with JPEGs inside (MPO, Ultra HDR), 12 bits, DNL | `pjax` (stream v6 with v5 inside, ZPAQL not optimized) | `pjax7` (stream v6 with v7 inside, `opt=2`) | a new name, from the improved compiler |
-| lossless JPEG (SOF3) | | `pjall` (stream v5, not optimized) | `pjallo` (same stream, `opt=2`: half the ZPAQL), 0.7.0 |
-| JPEG-LS | | `pjals` (stream v5, not optimized) | `pjalso` (same stream, `opt=2`), 0.7.0 |
-| JPEG-LS with subsampled components | | `pjalsx` (stream v5, not optimized) | `pjalsxo` (same stream, `opt=2`), 0.7.0 |
+| lossless JPEG (SOF3) | | `pjall` (stream v5, not optimized) | `pjallo` (same stream, `opt=2`: half the ZPAQL), since 0.7.0 |
+| JPEG-LS | | `pjals` (stream v5, not optimized) | `pjalso` (same stream, `opt=2`), since 0.7.0 |
+| JPEG-LS with subsampled components | | `pjalsx` (stream v5, not optimized) | `pjalsxo` (same stream, `opt=2`), since 0.7.0 |
 
 Each has its z: `pjaz`, `pjaxz` (read only); `pja7z`, `pjax7z`,
 `pjallz`, `pjalsz`, `pjalsxz` (what `-sa` uses); `pjallzo`, `pjalszo`,
 `pjalsxzo` (0.7.0). There is no version 7 of the lossless JPEG and JPEG-LS
 codecs: their stream is the samples model's, which version 7 did not
-change. When the o codecs are out, zpaq-std's `-sa` takes them in place
+change. Once zpaq-std ships the 0.7.0 plugin, its `-sa` takes the o codecs in place
 of `pjall`, `pjals` and `pjalsx`, which stay to read older archives.
 
 ## The first five codecs
 
-The plugin holds fourteen codecs (twenty with 0.7.0's o codecs): the five
+The plugin holds twenty codecs: the five
 below, their z twins, the four of version 7 and the o ones. These five
 were the first; since zpaq-std 2.1.0, `-sa` and `-sa:pja` try `pjax7`,
 `pja7`, `pjall`, `pjals` and `pjalsx` in that order (with 0.7.0, `pjax7`,
@@ -114,7 +114,7 @@ without the plugin. Several files may share a block.
 An archive written today has to open forever, so each codec's stream and
 ZPAQL never change under its name: `pja` and `pjals` are as 0.0.1 left
 them, `pjax` as 0.0.3, `pjall` as 0.0.5, `pjalsx` as 0.0.6, the five z
-codecs as 0.4.0, `pja7`, `pjax7`, `pja7z` and `pjax7z` as 0.6.0.
+codecs as 0.4.0, `pja7`, `pjax7`, `pja7z` and `pjax7z` as 0.6.0, the six o codecs as 0.7.0.
 New formats and new models come as new codecs.
 
 Because of that, the plugin takes a little less than the `pja` command:
@@ -136,6 +136,8 @@ build time only):
 | `pjalsx` | 60,776 bytes | JPEG-LS whose components are of other sizes than the frame |
 | `pjaz`, `pjalsz`, `pjaxz`, `pjallz`, `pjalsxz` | 39,458, 32,984, 37,476, 18,003, 36,110 bytes | their codec's, after expanding the block's LZ77 |
 | `pja7`, `pjax7`, `pja7z`, `pjax7z` | 35,104, 35,211, 35,829, 35,987 bytes | stream version 7, and their z |
+| `pjalso`, `pjallo`, `pjalsxo` (0.7.0) | 24,076, 15,058, 25,623 bytes | pjals', pjall's and pjalsx's, compiled with `opt=2`: 2.2 to 2.3 times as fast in zpaq 7.15 |
+| `pjalszo`, `pjallzo`, `pjalsxzo` | 24,724, 15,693, 26,278 bytes | their z |
 
 The z decoders are smaller than their codecs' although they do more: the
 compiler learnt, for programs not frozen yet, to build constants in fewer
