@@ -4,6 +4,7 @@
 - [[Using pja|Using-pja]]
 - [[What PJA handles|What-PJA-handles]]
 - [[Benchmarks]]
+- [[Safety and robustness|Safety-and-robustness]]
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]
 - [[Library and 7-Zip|Library-and-7-Zip]]
 - [[Platforms]]
