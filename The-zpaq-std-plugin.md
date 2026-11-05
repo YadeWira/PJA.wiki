@@ -8,10 +8,44 @@ zpaq-std's `-sat` (codecs for specific formats), on its plugin ABI 1.
 ## Installing
 
 Each release has the plugin built for the same six platforms as the
-command: `pja-VERSION-zpaqstd-plugin-PLATFORM` (`pja.so`, `pja.dylib` or
-`pja.dll`). Put that file in zpaq-std's `codecs/` folder.
+command: `pja-VERSION-zpaqstd-plugin-PLATFORM` (`pja.so` on Linux and macOS,
+`pja.dll` on Windows; up to 0.6.3 the macOS file was named `pja.dylib`,
+rename it to `pja.so`). Put that file in zpaq-std's `codecs/` folder.
 `pja-VERSION-zpaqstd.tar.gz` has the plugin's sources as zpaq-std vendors
 them, with build instructions in its `VENDOR.md`.
+
+## Codec families and names
+
+Two things make up a codec, and each is frozen under the codec's name:
+
+- **the stream**: the format of the compressed data PJA writes for a file
+  (stream version 5, 6 or 7). The `pja` command and the plugin read every
+  version.
+- **the ZPAQL decoder**: the small program, in zpaq's own language, that
+  every block carries so that any zpaq extracts it without the plugin.
+  Once released, a codec's decoder never changes, byte for byte. A smaller
+  or faster decoder, even for the very same stream, comes as a new codec
+  with a new name.
+
+A codec named with a **z** (`pja7z`, `pjalsz`, ...) is its codec with an
+LZ77 in front of the decoder: zpaq-std uses it for a whole `-sa` group,
+when the files' streams share data (the same image saved several ways).
+Same files, same streams.
+
+| files | read only (older archives) | what `-sa` uses | next |
+|---|---|---|---|
+| JPEG (Huffman or arithmetic) | `pja` (stream v5, ZPAQL not optimized) | `pja7` (stream v7, ZPAQL `opt=2`) | a new name, from the improved compiler |
+| JPEG with JPEGs inside (MPO, Ultra HDR), 12 bits, DNL | `pjax` (stream v6 with v5 inside, ZPAQL not optimized) | `pjax7` (stream v6 with v7 inside, `opt=2`) | a new name, from the improved compiler |
+| lossless JPEG (SOF3) | | `pjall` (stream v5, not optimized) | `pjallo` (same stream, `opt=2`: half the ZPAQL), 0.7.0 |
+| JPEG-LS | | `pjals` (stream v5, not optimized) | `pjalso` (same stream, `opt=2`), 0.7.0 |
+| JPEG-LS with subsampled components | | `pjalsx` (stream v5, not optimized) | `pjalsxo` (same stream, `opt=2`), 0.7.0 |
+
+Each has its z: `pjaz`, `pjaxz` (read only); `pja7z`, `pjax7z`,
+`pjallz`, `pjalsz`, `pjalsxz` (what `-sa` uses); `pjallzo`, `pjalszo`,
+`pjalsxzo` (0.7.0). There is no version 7 of the lossless JPEG and JPEG-LS
+codecs: their stream is the samples model's, which version 7 did not
+change. When the o codecs are out, zpaq-std's `-sa` takes them in place
+of `pjall`, `pjals` and `pjalsx`, which stay to read older archives.
 
 ## Fourteen codecs in one file
 
