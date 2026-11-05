@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.6.4](https://github.com/YadeWira/PJA/releases/tag/v0.6.4) | 2026-11-04 | what a code audit found: a repair whose filler outgrew the file is taken (with --no-verify it made a .pja that did not extract), verification past 256 MiB, refused threads, the 7-Zip filter's size limit, libpja's models per host thread, JPEG-LS crashes, shared outputs and cut-short writes in the command, pjall's and pjax's estimates in the zpaq-std plugin, which is pja.so on macOS; the format and the streams are 0.6.3's |
 | [0.6.3](https://github.com/YadeWira/PJA/releases/tag/v0.6.3) | 2026-11-01 | what fuzzing found: repairing a damaged JPEG no longer takes minutes, a JPEG-LS without its EOI is refused (it failed verification), the 7-Zip filter no longer goes quadratic on a cut JPEG before text, thread counts 1 to 64, 32-bit x86 without SSE2; the format, the streams and the zpaq-std codecs are 0.6.2's |
 | [0.6.2](https://github.com/YadeWira/PJA/releases/tag/v0.6.2) | 2026-11-01 | the 7-Zip plugin no longer crashes 7-Zip's file manager when testing or extracting from inside an archive (Windows: the process heap in place of FreePascal's); the format, the streams and the zpaq-std codecs are 0.6.1's |
 | [0.6.1](https://github.com/YadeWira/PJA/releases/tag/v0.6.1) | 2026-11-01 | the model's C built with clang on Linux and Windows x64: about 8% faster compressing and extracting, the same streams; the format and the zpaq-std codecs are 0.6.0's |
