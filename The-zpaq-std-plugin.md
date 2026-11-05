@@ -47,9 +47,13 @@ codecs: their stream is the samples model's, which version 7 did not
 change. When the o codecs are out, zpaq-std's `-sa` takes them in place
 of `pjall`, `pjals` and `pjalsx`, which stay to read older archives.
 
-## Fourteen codecs in one file
+## The first five codecs
 
-zpaq-std tries the first five in this order (the z codecs below):
+The plugin holds fourteen codecs (twenty with 0.7.0's o codecs): the five
+below, their z twins, the four of version 7 and the o ones. These five
+were the first; since zpaq-std 2.1.0, `-sa` and `-sa:pja` try `pjax7`,
+`pja7`, `pjall`, `pjals` and `pjalsx` in that order (with 0.7.0, `pjax7`,
+`pja7`, `pjallo`, `pjalso`, `pjalsxo`). What each takes:
 
 | codec | takes |
 |---|---|
