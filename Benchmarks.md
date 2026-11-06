@@ -96,6 +96,25 @@ buys an archive any zpaq can extract without the plugin, through the
 ZPAQL decoder each block carries. Aqueous is 3 to 25 times faster than
 either to write.
 
+## JPEG 2000
+
+No other recompressor takes JPEG 2000. On 113 real JPEG 2000 codestreams (150 MB from the Internet Archive, the Library of Congress, OSGeo, Helioviewer, Sentinel-2 and DICOM; one tar for the general-purpose compressors, every file compared after extraction), on 06/11/2026:
+
+| | size | saved |
+|---|---|---|
+| bzip2 -9 | 100.18% | it grows |
+| bzip3 -b 511 | 100.05% | it grows |
+| zip -9 | 99.81% | 0.19% |
+| gzip -9 | 99.80% | 0.20% |
+| xz -9e | 99.78% | 0.22% |
+| 7-Zip -mx=9 (LZMA2) | 99.76% | 0.24% |
+| zstd --ultra -22 | 99.72% | 0.28% |
+| brotli -q 11 -w 24 | 99.67% | 0.33% |
+| zpaq -m5 | 99.56% | 0.44% (18 min to write) |
+| **PJA 0.9.5** | **91.53%** | **8.47%** |
+
+By source, with PJA: Internet Archive book pages 17% (scanned 1-bit pages alone about 70%, the pixels through a bitonal model, better than JBIG1's 64.6%), OSGeo 9.8%, Library of Congress 9.4%, Helioviewer 6.9%, Sentinel-2 7%, DICOM 6.2%. The codec's notes (doc/CODEC.md, the JPEG 2000 stages) have the details, the per-encoder rules and the speeds.
+
 ## How it was measured
 
 - **The sets.** Photos: 151 camera JPEGs. Corpus: the 78 JPEGs of a

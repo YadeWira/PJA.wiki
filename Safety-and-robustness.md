@@ -1,6 +1,6 @@
 # Safety and robustness
 
-PJA's first rule: the original comes back byte for byte, or nothing is written. This page measures what that means against the other JPEG recompressors: packJPG 5.0g, Lepton (Dropbox, f34c7f4), brunsli (Google, c18b962) and JPEG XL's lossless JPEG transcoding (cjxl/djxl 0.11.2), with PJA 0.9.0. Measured on 05/11/2026; a second person (a skeptic pass) re-ran the strongest claims, and corrected two.
+PJA's first rule: the original comes back byte for byte, or nothing is written. This page measures what that means against the other JPEG recompressors: packJPG 5.0g, Lepton (Dropbox, f34c7f4), brunsli (Google, c18b962) and JPEG XL's lossless JPEG transcoding (cjxl/djxl 0.11.2), with PJA 0.9.0 (0.9.5 fixed the two weaknesses it found: see below). Measured on 05/11/2026; a second person (a skeptic pass) re-ran the strongest claims, and corrected two.
 
 ## What PJA does
 
@@ -53,7 +53,19 @@ Not re-run by me: the kill-timing trials, the bomb and RSS numbers, the fuzz exe
 - PJA 0.9.0 is a local build from the v0.9.0 tag. The v0.9.0 GitHub release asset did not exist ('release not found'; the latest release is v0.8.0).
 - 'Silent' means exit 0 with output that is not byte-identical. Lepton usually prints an error yet still exits 0, so a script that checks exit codes accepts the damage. brunsli and jxl silent outputs are valid JPEGs, so nothing downstream detects them.
 - Only 20 photos for the integrity test and 7 seeds for the fuzzer. No JPEG-LS or MPO inputs in the damage tests.
-- PJA leaves a hidden partial .pja-tmpN when killed mid-write and does not clean it up later. No tool calls fsync, so durability after a power loss was not measured.
+- The kill-mid-write and power-loss results are for PJA 0.9.0. Since
+0.9.5, PJA deletes its temporaries on SIGINT, SIGTERM, SIGHUP, and
+SIGPIPE. It reports what a SIGKILL leaves on the next run and deletes it
+only with `--clean-temps`. It flushes each output and (on Unix) its
+directory before reporting success. Of the tools compared, PJA 0.9.5 is the only one
+that calls fsync. Behaviour after a real power loss was still not
+measured: the test suite checks the order of system calls with strace
+(fsync, then rename, then fsync of the directory), not an actual power
+cut.
+
+  Measured cost of flushing, 151 photos (76 MB), `-th 8`, medians of
+5 runs, two series: SATA SSD `a` +3.7% / +4.8%, `x` +7.1% / +4.4%
+compared with 0.9.0; tmpfs within 1%; `--no-sync` within 1% of 0.9.0.
 - packJPG's compressor losses happen only with default options (-ver is off in single-thread mode). With -ver, the 8 I re-ran were refused.
 - Disk-full tests ran on tmpfs inside an unprivileged user namespace; ext4 was not tested.
 - On whether this is thanks to Pascal: no. Every advantage measured here comes from design choices that any language could implement: a stored hash and size of the original, decode-and-compare before writing, temp file plus rename with O_EXCL/RENAME_NOREPLACE, lstat checks, and refusing future versions. Language was not measured, and packJPG (C++) shows that a version byte alone does not give compatibility.
@@ -63,4 +75,29 @@ Not re-run by me: the kill-timing trials, the bomb and RSS numbers, the fuzz exe
 
 - **Repair.** A damaged `.pja` is detected, not repaired: keep backups, or store `.pja` files in an archiver with recovery records (RAR, par2).
 - **Authenticate.** The hash catches accidents (a disk, a network, a hand), not someone who rewrites a `.pja` and its hash on purpose. There is no signature and no encryption, by design.
-- **fsync.** Like the others, PJA does not force its output to the disk before returning; after a power cut the file system decides what survived.
+- **Interrupted writes and power cuts (fixed in 0.9.5).** Every output
+is written to a temporary file named `.pja-tmp-PID-N` in the same
+directory. The temporary is flushed to the disk (`fsync`, or
+`FlushFileBuffers` on Windows) before it takes the output's name, and on
+Unix the directory is flushed after the rename. Windows has no call to
+flush a directory, so there the name is left to the file system's
+journal: a power cut just after a run can lose a name there, but not
+leave a partial file under it. So after a power cut an output is either
+complete or missing, never empty or partial under its name.
+
+  On Ctrl-C, `kill`, a closed terminal, or a closed pipe (SIGINT,
+SIGTERM, SIGHUP, SIGPIPE; on Windows Ctrl-C, Ctrl-Break, or closing the
+console), PJA deletes the temporaries it is still writing. It then exits
+as the signal would have (130 for SIGINT, 141 for SIGPIPE).
+
+  A `kill -9` or a crash cannot clean up, so a temporary can still be
+left behind. The next run that writes to that directory lists it on
+stderr. `--clean-temps` deletes it, under these conditions: the name
+matches PJA's own pattern, it is a regular file (not a link or a
+directory), it is older than an hour, and the process whose PID is in
+the name is no longer running. Nothing is deleted unless you ask. The
+process check only sees this machine's processes, so on a directory
+shared over NFS or with a container the hour of age is the only guard.
+
+  Flushing costs 3.7-7.1% on a SATA SSD (151 photos, `-th 8`) and under 1% on
+tmpfs. `--no-sync` turns it off for outputs that can be recreated.
