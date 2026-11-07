@@ -50,6 +50,10 @@ Since 0.5.0 it also takes the JPEGs that FlashPix, Picture It's and
 PhotoDraw's `.mix` and TIFF keep as tiles without their tables (the
 container keeps them once, apart): 34 such files of the sample corpus in
 one archive, 71.92% with 0.4.0, the same as plain LZMA2, and 59.55% now.
+Since 0.5.2 it gives the standard tables to those whose container keeps
+none (Konica's Q-Photo files: 27% smaller in an archive of their own), and
+the command and the filter repair a scan that ends early, a download cut
+short included (a photo cut at 99%: 85.9% as bytes, 61.1% now).
 
 Speeds and the rest of the numbers: [doc/LIBRARY.md](https://github.com/YadeWira/PJA/blob/main/doc/LIBRARY.md).
 The method IDs are provisional (in 7-Zip's slot for an experimental

@@ -30,6 +30,31 @@
 - subsampled components (no interleave, or line interleave without
   restarts)
 
+**JPEG 2000** (since 0.9.5: JP2, JPX, JPM, Motion JPEG 2000, JPH and raw
+codestreams, `.jp2`, `.j2k`, `.j2c`, `.jpx`, `.mj2`...)
+- each Part 1 codestream taken apart, its code-blocks' decisions coded
+  again with a context-mixing model, and put back together byte for byte
+  (packet headers, the MQ coder and how each encoder ends its segments:
+  OpenJPEG, JasPer, Kakadu, LuraTech, Adobe, Aware, ECW)
+- a lossless codestream may instead be kept as its pixels, through a pixel
+  model, when that is smaller: bitonal (1-bit) book pages come out more
+  than two thirds smaller (70.6% on the Internet Archive's)
+- on 113 real-world codestreams (book pages, maps, solar and satellite
+  images, DICOM; 150 MB) 8.4% smaller, 17% on the book pages; on 30 files
+  from seven encoders, 11.7%
+- slower than JPEG: about 0.1 to 0.25 MB/s to compress and 0.2 to 0.5 MB/s
+  to extract on one thread; a tiled codestream, the two modes of a lossless
+  one, and a file's frames or layers use several threads
+- since 0.9.6, **HTJ2K** (`.jph`, `.jhc`, DICOM frames): each HT
+  code-block's segments decoded and written again exactly as their encoder
+  ended them (OpenJPH, Grok, OpenHTJ2K, Kakadu), its values through a
+  model, or a lossless codestream's pixels through the pixel models: 11%
+  smaller on 716 real codestreams (460 MB of cinema frames, DICOM and
+  photos), 27% on lossless and lossy photos
+- in zpaq-std since 0.9.6 through the `pja2k` codec (Part 1, the decisions'
+  model; its ZPAQL lets any zpaq extract it); the 7-Zip plugin leaves JPEG
+  2000 files as they are, for now
+
 ## As bytes
 
 Anything else that starts like a JPEG still goes through, with a model
@@ -41,6 +66,7 @@ not take as images:
   components
 - JPEG-LS with a point transform, or with subsampled components in sample
   interleave
+- JPEG 2000 Part 2 codestreams, and damaged ones
 
 A file that does not get smaller is stored as it is.
 
