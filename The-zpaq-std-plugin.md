@@ -49,10 +49,25 @@ zpaq-std ships the 0.8.0 plugin, its `-sa` takes the 8 codecs in place of
 `pja7`, `pjax7`, `pjall`, `pjals` and `pjalsx` (and their z), which stay to
 read older archives, as the o codecs do.
 
+## JPEG 2000: pja2k (0.9.6)
+
+Codec 30, `pja2k`, takes Part 1 JPEG 2000 files (JP2, JPX, JPM, Motion
+JPEG 2000, raw codestreams): stream version 8 as the command writes it,
+each codestream's decisions through the model (mode 1) or as bytes. Its
+ZPAQL (51,521 bytes, `comp 0 0 $3 $4 0`: `$3` H's words and `$4` M's bytes,
+both from the query) lets any zpaq extract it without the plugin; it is
+4.7 to 7.9 times slower than the plugin. About 7.7% saved on 113 real
+codestreams (the command, with its pixel modes, 8.4%). HTJ2K codestreams
+and the command's pixel modes have no ZPAQL: they stay as bytes, and a
+file of HTJ2K codestreams only is not taken. zpaq-std 2.3.0 does not try
+it in `-sa`; use `-sae:pja:pja2k` or `-sat:pja:pja2k`. Frozen from 0.9.6:
+its name, stream, what it takes and its ZPAQL.
+
 ## The first five codecs
 
-The plugin holds thirty codecs: the five
-below, their z twins, the four of version 7, the o ones and the 8 ones.
+The plugin holds thirty-one codecs: the five
+below, their z twins, the four of version 7, the o ones, the 8 ones and
+`pja2k`.
 These five were the first; since zpaq-std 2.1.0, `-sa` and `-sa:pja` try
 `pjax7`, `pja7`, `pjall`, `pjals` and `pjalsx` in that order (with the
 0.8.0 plugin, `pjax78`, `pja78`, `pjall8`, `pjals8`, `pjalsx8`). What each
@@ -143,6 +158,7 @@ build time only):
 | `pjalszo`, `pjallzo`, `pjalsxzo` | 24,724, 15,693, 26,278 bytes | their z |
 | `pja78`, `pjax78`, `pja7z8`, `pjax7z8` (0.8.0) | 32,954, 33,197, 33,603, 33,949 bytes | pja7's, pjax7's and their z, compiled with `opt=3` (inlining, operands and return values through B): 2 to 6% faster in zpaq 7.15 |
 | `pjals8`, `pjall8`, `pjalsx8`, `pjalsz8`, `pjallz8`, `pjalsxz8` | 22,430, 13,901, 24,611, 23,046, 14,517, 25,244 bytes | the o codecs' programs with `opt=3` |
+| `pja2k` (0.9.6) | 51,521 bytes | JPEG 2000 Part 1, stream version 8 modes 0 and 1, `opt=3` |
 
 The z decoders are smaller than their codecs' although they do more: the
 compiler learnt, for programs not frozen yet, to build constants in fewer
