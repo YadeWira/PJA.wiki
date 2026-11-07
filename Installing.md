@@ -15,7 +15,13 @@ platform:
 
 Each archive holds `pja` (`pja.exe` on Windows), the README, the license,
 NOTICE and the command's manual (`CLI.md`). Unpack it and put `pja`
-somewhere on your `PATH`; there is nothing else to install.
+somewhere on your `PATH`; there is nothing else to install. `pja selftest`
+then checks the binary on this processor.
+
+The same release has, for each platform, the zpaq-std plugin
+(`pja-VERSION-zpaqstd-plugin-*`, see [[The zpaq-std plugin|The-zpaq-std-plugin]])
+and libpja with the 7-Zip codec (`pja-VERSION-lib-*`, see
+[[Library and 7-Zip|Library-and-7-Zip]]).
 
 ## Checking the download
 

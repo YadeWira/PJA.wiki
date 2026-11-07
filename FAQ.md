@@ -35,6 +35,18 @@ No. PJA is packJPG's successor, but with a codec and format of its own;
 keep packJPG to extract old `.pjg` files. packJPG is also one of the
 yardsticks PJA is measured against ([[Benchmarks]]).
 
+**Does it take JPEG 2000?**
+Yes, since 0.9.5: JP2, JPX, JPM, Motion JPEG 2000 and raw codestreams, and
+HTJ2K since 0.9.6, each codestream rebuilt byte for byte (about 8% smaller,
+scanned 1-bit pages about 70%). It is slower than JPEG. zpaq-std takes
+them through `pja2k`; the 7-Zip plugin does not yet. See
+[[What PJA handles|What-PJA-handles]].
+
+**Something went wrong. How do I report it?**
+`pja report FILE -o report.txt` writes a report without pixels or
+metadata contents and prints a link that opens the issue filled in
+([[Reporting bugs|Reporting-bugs]]).
+
 **Does it encrypt?**
 No. Use a tool made for that.
 

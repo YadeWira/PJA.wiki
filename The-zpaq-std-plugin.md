@@ -2,8 +2,9 @@
 
 PJA also ships as a codec plugin for
 [zpaq-std](https://github.com/YadeWira/zpaq-std), so JPEG and JPEG-LS
-files inside a zpaq archive get PJA's compression. It is used through
-zpaq-std's `-sat` (codecs for specific formats), on its plugin ABI 1.
+and JPEG 2000 files inside a zpaq archive get PJA's compression. zpaq-std
+ships it and uses it with `-sa` (since 2.6.0 no longer experimental), on
+its plugin ABI 1; `-sat`/`-sae` name a codec by hand.
 
 ## Installing
 
@@ -32,22 +33,22 @@ LZ77 in front of the decoder: zpaq-std uses it for a whole `-sa` group,
 when the files' streams share data (the same image saved several ways).
 Same files, same streams.
 
-| files | read only (older archives) | what `-sa` uses | next |
-|---|---|---|---|
-| JPEG (Huffman or arithmetic) | `pja` (stream v5, ZPAQL not optimized) | `pja7` (stream v7, ZPAQL `opt=2`) | `pja78` (same stream, `opt=3`), since 0.8.0 |
-| JPEG with JPEGs inside (MPO, Ultra HDR), 12 bits, DNL | `pjax` (stream v6 with v5 inside, ZPAQL not optimized) | `pjax7` (stream v6 with v7 inside, `opt=2`) | `pjax78` (same stream, `opt=3`), since 0.8.0 |
-| lossless JPEG (SOF3) | | `pjall` (stream v5, not optimized) | `pjallo` (same stream, `opt=2`: half the ZPAQL), since 0.7.0; `pjall8` (`opt=3`), since 0.8.0 |
-| JPEG-LS | | `pjals` (stream v5, not optimized) | `pjalso` (same stream, `opt=2`), since 0.7.0; `pjals8` (`opt=3`), since 0.8.0 |
-| JPEG-LS with subsampled components | | `pjalsx` (stream v5, not optimized) | `pjalsxo` (same stream, `opt=2`), since 0.7.0; `pjalsx8` (`opt=3`), since 0.8.0 |
+| files | what `-sa` uses (zpaq-std 2.5.0 and later) | older codecs, still read |
+|---|---|---|
+| JPEG (Huffman or arithmetic) | `pja78` (stream v7, ZPAQL `opt=3`), since PJA 0.8.0 | `pja` (stream v5), `pja7` (v7, `opt=2`) |
+| JPEG with JPEGs inside (MPO, Ultra HDR), 12 bits, DNL | `pjax78` (stream v6 with v7 inside, `opt=3`) | `pjax` (v6 with v5 inside), `pjax7` (`opt=2`) |
+| lossless JPEG (SOF3) | `pjall8` (stream v5, `opt=3`) | `pjall` (not optimized), `pjallo` (`opt=2`) |
+| JPEG-LS | `pjals8` (stream v5, `opt=3`) | `pjals`, `pjalso` |
+| JPEG-LS with subsampled components | `pjalsx8` (stream v5, `opt=3`) | `pjalsx`, `pjalsxo` |
+| JPEG 2000 (Part 1) | `pja2k` (stream v8, modes 0 and 1), since PJA 0.9.6 and zpaq-std 2.6.0 | |
 
 Each has its z: `pjaz`, `pjaxz` (read only); `pja7z`, `pjax7z`,
 `pjallz`, `pjalsz`, `pjalsxz` (what `-sa` uses); `pjallzo`, `pjalszo`,
 `pjalsxzo` (0.7.0); `pja7z8`, `pjax7z8`, `pjalsz8`, `pjallz8`, `pjalsxz8`
 (0.8.0). There is no version 7 of the lossless JPEG and JPEG-LS codecs:
-their stream is the samples model's, which version 7 did not change. Once
-zpaq-std ships the 0.8.0 plugin, its `-sa` takes the 8 codecs in place of
-`pja7`, `pjax7`, `pjall`, `pjals` and `pjalsx` (and their z), which stay to
-read older archives, as the o codecs do.
+their stream is the samples model's, which version 7 did not change.
+`pja2k` has no z: an LZ77 across a block's JPEG 2000 files gains nothing
+measurable.
 
 ## JPEG 2000: pja2k (0.9.6)
 
@@ -59,8 +60,8 @@ both from the query) lets any zpaq extract it without the plugin; it is
 4.7 to 7.9 times slower than the plugin. About 7.7% saved on 113 real
 codestreams (the command, with its pixel modes, 8.4%). HTJ2K codestreams
 and the command's pixel modes have no ZPAQL: they stay as bytes, and a
-file of HTJ2K codestreams only is not taken. zpaq-std 2.3.0 does not try
-it in `-sa`; use `-sae:pja:pja2k` or `-sat:pja:pja2k`. Frozen from 0.9.6:
+file of HTJ2K codestreams only is not taken. zpaq-std 2.6.0 tries it in
+`-sa`, last of the family (before, `-sae:pja:pja2k`). Frozen from 0.9.6:
 its name, stream, what it takes and its ZPAQL.
 
 ## The first five codecs
@@ -68,10 +69,9 @@ its name, stream, what it takes and its ZPAQL.
 The plugin holds thirty-one codecs: the five
 below, their z twins, the four of version 7, the o ones, the 8 ones and
 `pja2k`.
-These five were the first; since zpaq-std 2.1.0, `-sa` and `-sa:pja` try
-`pjax7`, `pja7`, `pjall`, `pjals` and `pjalsx` in that order (with the
-0.8.0 plugin, `pjax78`, `pja78`, `pjall8`, `pjals8`, `pjalsx8`). What each
-takes:
+These five were the first; `-sa` and `-sa:pja` try their newest
+versions in this order, `pjax78`, `pja78`, `pjall8`, `pjals8`, `pjalsx8`,
+then `pja2k` (zpaq-std 2.6.0). What each takes:
 
 | codec | takes |
 |---|---|

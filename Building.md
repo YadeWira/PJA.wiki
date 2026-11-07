@@ -12,8 +12,9 @@ fpc -O3 -dPJA_FAST -Fobuild/c pjacli.pas -opja     # the command
 cd .. && ./run_tests.sh                            # every test
 ```
 
-The C part is stream version 7's model (`pjav7c.c`) and the work around it
-(`pjasysc.c`: BLAKE3 chunks, Huffman scans). It calls no library, so
+The C part is stream version 7's model (`pjav7c.c`), the work around it
+(`pjasysc.c`: BLAKE3 chunks, Huffman scans) and JPEG 2000's tier 1 and
+models (`pjaj2k*.c`). It calls no library, so
 `build_c.sh` works the same with a cross compiler: `CC=x86_64-w64-mingw32-gcc`,
 `CC=i686-w64-mingw32-gcc`, `CC="gcc -m32"`, `CC="clang -m32"`. The zpaq-std
 plugin links the same C since 0.6.0.
@@ -38,6 +39,12 @@ Cross-compiled from Linux:
 
 `pas/tests/windows_pkg.sh DIR` builds a test package; `windows.ps1`, run on
 Windows, checks that it writes the very same `.pja` files as Linux.
+
+## libpja and the 7-Zip codec
+
+`pas/lib/build.sh DIR` builds `pja.so` (or, with `FPC="fpc -Twin64
+-Px86_64"` and `CC=x86_64-w64-mingw32-gcc`, `pja.dll`); `pas/lib/test_lib.c`
+tests it, and CI also runs it inside a real 7-Zip on Linux x86-64.
 
 ## The zpaq-std plugin
 

@@ -36,3 +36,17 @@ Rules learned while writing PJA, all measured and none obvious. The first two ar
   its owner (every new thread frees one) entered a deleted critical section, and
   7zFM crashed testing a PJA archive (up to 0.6.1). Since 0.6.2 the Windows
   libraries use the process heap (`pas/pjaheap.pas`, first in their uses).
+- **`TThread.WaitFor` naps 100 ms at a time on Unix** when called from the
+  main thread. Short files on several threads were up to 7 times slower;
+  `pas/pjathread.pas` joins threads through an event.
+- **`System.ProcessorCount` is 1 on Unix** in FPC 3.2.2: `pas/pjacpu.pas`
+  counts the processors itself.
+- **The signal handler's type is `SigActionHandler`.** `SigActionHandler_t`
+  exists on Linux only, and the macOS build failed on it (0.9.5).
+- **A `threadvar` is per thread, also in a library.** A plugin hook that
+  counts in threadvars gives wrong totals if the work of one file is spread
+  over threads: the zpaq-std plugin codes a file's JPEG 2000 codestreams
+  one after the other.
+- **Not FreePascal, but linked with it: no 64-bit division in the C on
+  32-bit x86.** `clang -m32` turns it into a call to libgcc's `__divdi3`,
+  which FPC does not link; `nm -u` on the objects catches it (0.9.5).

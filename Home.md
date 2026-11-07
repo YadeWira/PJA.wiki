@@ -1,8 +1,9 @@
 # PJA
 
-**PJA** (**packJPG Algorithm**) recompresses **JPEG** and **JPEG-LS** files without loss: a photo
-shrinks by about a quarter, and `pja x` gives back the original **byte
-for byte**. It is written in FreePascal, with the coefficient model's core in C and
+**PJA** (**packJPG Algorithm**) recompresses **JPEG**, **JPEG-LS** and **JPEG 2000** files without
+loss: a photo shrinks by about a quarter, a JPEG 2000 codestream by about
+8% (HTJ2K 11%, scanned 1-bit pages 70%), and `pja x` gives back the
+original **byte for byte**. It is written in FreePascal, with the coefficient model's core in C and
 some x86-64 assembly, and no libraries; it runs on Linux, macOS and
 Windows (XP and later). PJA is the successor of
 [packJPG](https://github.com/YadeWira/packJPG): a new codec and format of
@@ -27,15 +28,18 @@ PJA belongs to a family of recompressors that share that rule.
 | [PRA](https://github.com/YadeWira/PRA) | raster images (PNM, BMP, TIFF, PSD, HDR, ...) | [packPNM](https://github.com/packjpg/packPNM) |
 | [PPA](https://github.com/YadeWira/PPA) | the PNG family (PNG, APNG, MNG, JNG) | [packPNG](https://github.com/YadeWira/packPNG) |
 | [PAIA](https://github.com/YadeWira/PAIA) | animated images (GIF, WebP, FLI/FLC, ANI, ...) | (new) |
-| **PJA** | JPEG and JPEG-LS | [packJPG](https://github.com/YadeWira/packJPG) |
+| **PJA** | JPEG, JPEG-LS and JPEG 2000 | [packJPG](https://github.com/YadeWira/packJPG) |
 
 ## Pages
 
 - [[Installing]]: the release binaries for each platform, and checking them
 - [[Using pja|Using-pja]]: commands, switches, examples
-- [[What PJA handles|What-PJA-handles]]: which JPEGs and JPEG-LS files, and what goes as bytes
-- [[Benchmarks]]: size and speed against packJPG and Aqueous
+- [[What PJA handles|What-PJA-handles]]: which JPEG, JPEG-LS and JPEG 2000 files, and what goes as bytes
+- [[Benchmarks]]: size and speed against packJPG, JPEG XL, Lepton, brunsli, general-purpose compressors and archivers
+- [[Safety and robustness|Safety-and-robustness]]: damage, fuzzing, full disks, links and kills, measured against the others
+- [[Reporting bugs|Reporting-bugs]]: `pja report`, and what it does and does not contain
 - [[The zpaq-std plugin|The-zpaq-std-plugin]]: PJA inside zpaq archives
+- [[Library and 7-Zip|Library-and-7-Zip]]: libpja, and PJA as a 7-Zip codec
 - [[Platforms]]: what is built and tested where
 - [[Building]]: from source, and running the tests
 - [[Source layout|Source-layout]] and [[FreePascal pitfalls|FreePascal-pitfalls]]: for contributors

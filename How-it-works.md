@@ -24,6 +24,18 @@ image.
 Large images are split into bands that run on several threads; the
 streams are the same with any number of threads and on every platform.
 
+## JPEG 2000
+
+A JPEG 2000 codestream is not undone to pixels: each code-block's
+arithmetic-coded decisions (or, for HTJ2K, its cleanup and refinement
+values) are decoded, coded again with a context-mixing model, and the
+codestream is rebuilt from them byte for byte: packet headers, tag trees,
+the MQ coder's terminations and each encoder's habits (`pjaj2kcs`,
+`pjaj2kt1.c`, `pjaj2kmc.c`, `pjaj2kht.c`). A lossless codestream may
+instead be kept as its pixels, through image models (`pjaj2kpx`), when that
+is smaller: a scanned 1-bit page shrinks by two thirds. As for JPEG, a
+codestream that does not come back exactly stays as bytes.
+
 PJA's format is its own: it is not compatible with packJPG's `.pjg`.
 
 ## Further reading
