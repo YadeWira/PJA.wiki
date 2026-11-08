@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.8](https://github.com/YadeWira/PJA/releases/tag/v0.9.8) | 2026-11-08 | the Windows libraries keep 16 bytes after each heap block (an over-read on 32-bit XP, found by PPA); CI keeps the Windows binaries; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.7](https://github.com/YadeWira/PJA/releases/tag/v0.9.7) | 2026-11-07 | each output's flush to the disk beside the next file's work: x -th 1 of 151 photos 40.7 -> 36.2 s, as safe; same files, lines, --json; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.6](https://github.com/YadeWira/PJA/releases/tag/v0.9.6) | 2026-11-06 | HTJ2K recompressed (stream 8 modes 3 and 4: 11.2% on 716 real codestreams, 27% on photos); pja2k, a JPEG 2000 codec for zpaq-std (index 30) with a ZPAQL decoder any zpaq runs; JPEG 2000 -55% to compress and -38% to extract on 8 threads; JPEG/JPEG-LS formats and the thirty zpaq-std codecs unchanged |
 | [0.9.5](https://github.com/YadeWira/PJA/releases/tag/v0.9.5) | 2026-11-06 | JPEG 2000 recompressed (stream 8: coefficients ~8% on real files, 1-bit pages ~70% through the pixels); up to -54% faster with the same bytes; pja report/info/t/bench/selftest, --cpu, --stats, --json for contributors; durable writes (fsync, temporaries cleaned on Ctrl-C, --clean-temps); PJA_E_VERSION; JPEG/JPEG-LS formats and the thirty zpaq-std codecs unchanged |
