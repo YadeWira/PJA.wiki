@@ -64,6 +64,38 @@ file of HTJ2K codestreams only is not taken. zpaq-std 2.6.0 tries it in
 `-sa`, last of the family (before, `-sae:pja:pja2k`). Frozen from 0.9.6:
 its name, stream, what it takes and its ZPAQL.
 
+## +rcmd: the files a codec does not take (0.9.9, zpaq-std 2.9.0)
+
+With `-sa:pja+rcmd` (or `-rcmd`), zpaq-std stores the files of a codec's
+format that it does not take, or that give no gain, with the method the
+codec recommends, whatever `-m`/`-ma` the rest of the archive uses. The
+plugin answers detect with 2 for such a file (a JPEG for the JPEG codecs,
+a JPEG-LS file for pjals and pjalsx, a JPEG 2000 file for pja2k), and each
+codec's card lists the methods, the best first:
+
+| format | `fallback_ma` | `fallback_m` |
+|---|---|---|
+| JPEG | `flzma2:10,uflzma2:11,lzma:9,lz:9,zstd:19` | `3,4,5,2,1` |
+| JPEG-LS | `flzma2:10,uflzma2:11,lz6:15,zstd:19,lzma:9` | `3,4,5,2,1` |
+| JPEG 2000 | `zstd:19,deflate:12,zxc:7,flzma2:10,lz6:15` | `1,2,3,4,5` |
+
+Chosen from 22 methods on files the plugin does not take (cut short, or
+small): `-m5` is the smallest on JPEG (88.7% against flzma2's 91.0%) but
+extracts 120 times slower, so it is not first. On a mixed folder of 217
+files (zpaq-std 2.9.0-rc4):
+
+| method | `-sa` | `-sa -rcmd` |
+|---|---|---|
+| `-m1` | 80.32% | **79.63%** |
+| `-m5` | **73.93%**, 103 / 112 s | 74.45%, 62 / 38 s |
+| `-ma:zstd:3` | 78.42% | **78.01%** |
+
+Every file back with the plugin, without it and with zpaq 7.15, on Linux
+and on Windows 10 x64 and x86. zpaq-std before 2.9.0 reads 2 as 0: 2.7.2
+and 2.8.0 write the same archive with 0.9.9's plugin as with 0.9.8's. The
+details: [doc/CODEC.md](https://github.com/YadeWira/PJA/blob/main/doc/CODEC.md),
+"zpaq-std +rcmd".
+
 ## The first five codecs
 
 The plugin holds thirty-one codecs: the five

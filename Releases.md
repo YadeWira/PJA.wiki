@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.9](https://github.com/YadeWira/PJA/releases/tag/v0.9.9) | 2026-11-12 | zpaq-std 2.9.0's +rcmd: detect 2 and recommended methods for the files a codec does not take (79.63% against 80.32% on a mixed folder with -m1); BLAKE3 from pBLAKE3 v0.2.0 (same hash; AVX2, AVX-512, NEON); x --keep-corrupt keeps the output when the declared size is damaged; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.8](https://github.com/YadeWira/PJA/releases/tag/v0.9.8) | 2026-11-08 | the Windows libraries keep 16 bytes after each heap block (an over-read on 32-bit XP, found by PPA); CI keeps the Windows binaries; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.7](https://github.com/YadeWira/PJA/releases/tag/v0.9.7) | 2026-11-07 | each output's flush to the disk beside the next file's work: x -th 1 of 151 photos 40.7 -> 36.2 s, as safe; same files, lines, --json; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.6](https://github.com/YadeWira/PJA/releases/tag/v0.9.6) | 2026-11-06 | HTJ2K recompressed (stream 8 modes 3 and 4: 11.2% on 716 real codestreams, 27% on photos); pja2k, a JPEG 2000 codec for zpaq-std (index 30) with a ZPAQL decoder any zpaq runs; JPEG 2000 -55% to compress and -38% to extract on 8 threads; JPEG/JPEG-LS formats and the thirty zpaq-std codecs unchanged |
