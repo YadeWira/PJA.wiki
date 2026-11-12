@@ -54,76 +54,95 @@ arithmetic-coded ones.
 
 ## Against archivers
 
-One archive per set, 8 threads, on 07/11/2026; every file extracted and
+One archive per set, 8 threads, on 11/11/2026; every file extracted and
 compared, and every one came back. Times are to write the archive / to
 extract it.
 
-- **7-Zip + PJA**: 7-Zip 25.01 with PJA 0.9.6's plugin, `7z a -mmt=8
+- **7-Zip + PJA**: 7-Zip 25.01 with PJA 0.9.8's plugin, `7z a -mmt=8
   -m0=PJA -m1=LZMA2` ([[Library and 7-Zip|Library-and-7-Zip]]).
 - **zpaq-std + PJA**: [zpaq-std](https://github.com/YadeWira/zpaq-std)
-  2.6.0 with the PJA 0.9.6 plugin it ships, `zpaq-std a set.zpaq FILES
-  -sa -t8` (stream version 7, the command's model; JPEG 2000 through
-  `pja2k`); it keeps the files a
-  codec takes in one block, and its z codecs put the PJA streams of a
-  block's files through an LZ77 that reaches back into the files before.
+  2.7.2 with the PJA 0.9.8 plugin it ships, `zpaq-std a set.zpaq FILES
+  -sa -m5 -t8` (stream version 7, the command's model; JPEG 2000 through
+  `pja2k`); it keeps the files a codec takes in one block, its z codecs
+  put the PJA streams of a block's files through an LZ77 that reaches back
+  into the files before, and everything a codec does not take goes to the
+  `-m` method, as it would without `-sa`.
 - **Aqueous**: [Aqueous](https://github.com/lifthrasiir/aqueous) (`aqr`,
   commit `30f9a4e`), `aqr -c -T 8 -l high`.
-- For reference, 7-Zip (`7z a -mmt=8`, LZMA2) and zpaq-std (`-t8`, its
-  default method) without PJA.
+- For reference, 7-Zip (`7z a -mmt=8`, LZMA2) and zpaq-std (`-m5 -t8`)
+  without PJA. zpaq-std is measured with the same method on both sides;
+  the next table has its fast method, `-m1`, too.
 
 | set | 7-Zip + PJA | zpaq-std + PJA | Aqueous | 7-Zip | zpaq-std |
 |---|---|---|---|---|---|
-| photos (151) | **72.57%**, 9.3 / 4.7 s | 72.87%, 16.3 / 5.5 s | 80.46%, 2.3 / 0.7 s | 97.04%, 6.9 / 1.1 s | 97.84%, 0.6 / 0.4 s |
-| corpus (78) | **66.86%**, 6.1 / 2.9 s | 68.36%, 12.9 / 2.7 s | 71.98%, 1.5 / 0.4 s | 82.24%, 2.7 / 0.5 s | 85.28%, 0.4 / 0.3 s |
-| MPO (6) | **73.39%**, 4.6 / 2.3 s | 73.75%, 13.8 / 3.9 s | 78.95%, 1.4 / 0.4 s | 99.57%, 3.6 / 0.8 s | 100.04%, 0.3 / 0.2 s |
-| arithmetic-coded (244) | **17.25%**, 1.7 / 0.8 s | 18.10%, 5.0 / 0.9 s | 85.74%, 0.2 / 0.0 s | 74.49%, 0.6 / 0.1 s | 75.43%, 0.1 / 0.1 s |
-| generated (640) | **16.40%**, 2.7 / 1.4 s | 16.94%, 5.8 / 1.6 s | 33.97%, 0.7 / 0.3 s | 62.85%, 1.3 / 0.4 s | 67.22%, 0.4 / 0.3 s |
-| 12-bit, small (10) | **58.28%**, 0.2 / 0.2 s | 95.81%, 0.2 / 0.0 s | 92.68%, 0.0 / 0.0 s | 90.38%, 0.0 / 0.0 s | 95.55%, 0.0 / 0.0 s |
-| 12-bit from RAWs (12) | **84.80%**, 3.6 / 2.1 s | 84.98%, 11.5 / 2.9 s | 100.00%, 0.2 / 0.0 s | 100.00%, 2.3 / 0.1 s | 100.07%, 0.3 / 0.2 s |
-| lossless JPEG (36) | 27.37%, 0.2 / 0.2 s | **25.08%**, 0.3 / 0.2 s | 96.59%, 0.0 / 0.0 s | 95.64%, 0.1 / 0.0 s | 97.82%, 0.0 / 0.0 s |
-| JPEG 2000 (113 codestreams, 150 MB) | 99.82%, 12.4 / 0.7 s | **92.51%**, 126.3 / 94.5 s | 100.00%, 1.2 / 0.1 s | 99.82%, 12.7 / 0.5 s | 99.97%, 0.6 / 0.5 s |
+| photos (151) | **72.57%**, 9.6 / 4.7 s | 72.82%, 32.4 / 5.8 s | 80.46%, 2.5 / 0.8 s | 97.04%, 9.8 / 1.2 s | 94.58%, 320 / 316 s |
+| corpus (78) | **66.86%**, 6.3 / 3.1 s | 68.36%, 14.4 / 2.8 s | 71.98%, 1.5 / 0.3 s | 82.24%, 2.9 / 0.5 s | 80.07%, 140 / 134 s |
+| MPO (6) | **73.39%**, 4.8 / 2.2 s | 73.66%, 17.1 / 4.4 s | 78.94%, 1.3 / 0.4 s | 99.57%, 3.8 / 0.9 s | 95.23%, 196 / 251 s |
+| arithmetic-coded (244) | **17.25%**, 1.8 / 0.8 s | 18.10%, 5.6 / 0.9 s | 85.73%, 0.2 / 0.0 s | 74.49%, 0.5 / 0.1 s | 73.13%, 24.8 / 25.4 s |
+| generated (640) | **16.40%**, 2.8 / 1.4 s | 16.94%, 6.0 / 1.7 s | 33.97%, 0.7 / 0.3 s | 62.85%, 1.3 / 0.4 s | 62.65%, 80.2 / 74.6 s |
+| 12-bit, small (10) | **58.28%**, 0.2 / 0.2 s | 93.16%, 0.6 / 0.3 s | 92.62%, 0.0 / 0.0 s | 90.38%, 0.0 / 0.0 s | 92.42%, 0.4 / 0.3 s |
+| 12-bit from RAWs (12) | **84.80%**, 3.7 / 2.1 s | 84.98%, 11.6 / 3.0 s | 100.00%, 0.2 / 0.0 s | 100.00%, 2.2 / 0.1 s | 98.61%, 128 / 128 s |
+| lossless JPEG (36) | 27.37%, 0.2 / 0.2 s | **25.08%**, 0.3 / 0.2 s | 96.59%, 0.0 / 0.0 s | 95.64%, 0.1 / 0.0 s | 95.93%, 1.4 / 1.4 s |
+| JPEG 2000 (113 codestreams, 150 MB) | 99.82%, 13.0 / 0.7 s | **92.44%**, 130 / 99 s | 100.00%, 1.3 / 0.1 s | 99.82%, 12.3 / 0.5 s | 99.62%, 221 / 222 s |
+| mixed (97, 38 MB) | 64.83%, 5.7 / 2.1 s | **63.22%**, 41.1 / 41.8 s | 69.98%, 1.9 / 0.4 s | 76.31%, 4.1 / 0.7 s | 73.54%, 155 / 146 s |
 
 7-Zip + PJA is smaller than Aqueous on every JPEG set, and the smallest of
 all on every one but the lossless one; zpaq-std + PJA is smaller than Aqueous
-on all but the small 12-bit one, and the only archiver here that takes
-JPEG 2000: `pja2k` saves 7.5% on 113 real codestreams (the `pja` command
+on all but the small 12-bit one, the only archiver here that takes
+JPEG 2000 (`pja2k` saves 7.6% on 113 real codestreams; the `pja` command
 alone, with its pixel modes, 8.4%; 7-Zip's plugin does not take JPEG 2000
-yet), at about 1.2 to 1.6 MB/s on 8 threads. The small 12-bit set is 10 small files (8 made with
-cjpeg, 2 from the sample corpus), 83 KB in all: each zpaq-std block
-carries pjax78's ZPAQL decoder (33 KB), more than PJA saves on so few
-bytes, so zpaq-std rightly stores them its usual way (and two are
-arithmetic-coded 12-bit, which no plugin codec takes). 12-bit files of
-real size pay the decoder back: on 12 made from camera RAWs (NEF and DNG
-from the sample corpus, developed to 16 bits, about 2 to 5 megapixels,
-cjpeg 3.0.4 `-precision 12 -quality 90`, baseline, optimized and
-progressive), 350 KB to 4 MB each, zpaq-std + PJA is 0.18 points behind
-7-Zip + PJA, and nothing else takes them. On the arithmetic-coded and
-generated sets,
-whose files are variants of a few images, both keep each image about
-once: 16 to 18% of the input, where Aqueous writes 34 to 86%. zpaq-std +
-PJA writes stream version 7, as the command does, and keeps a codec's
-files in one block: on JPEG it is 0.2 to 1.5 points behind 7-Zip + PJA,
-1.8 to 3.2 times slower to write and up to 1.7 times slower to extract; what it spends
-buys an archive any zpaq can extract without the plugin, through the
-ZPAQL decoder each block carries. Aqueous is 3 to 18 times faster than
-7-Zip + PJA to write.
+yet), at about 1.2 to 1.5 MB/s on 8 threads, and the smallest on the
+mixed folder. There `-m5` packs the 57 files that are not JPEG tighter
+than LZMA2 does, so zpaq-std + PJA ends 1.6 points below 7-Zip + PJA, for
+41 s against 5.7 s to write and 42 s against 2.1 s to extract.
 
-## JPEG 2000
+The small 12-bit set is 10 small files (8 made with cjpeg, 2 from the
+sample corpus), 83 KB in all: each zpaq-std block carries pjax78's ZPAQL
+decoder (33 KB), more than PJA saves on so few bytes, so zpaq-std rightly
+stores them with the `-m` method (and two are arithmetic-coded 12-bit,
+which no plugin codec takes); `-sa` ends 0.7 points above plain `-m5`
+because those files go in a block of their own. 12-bit files of real size
+pay the decoder back: on 12 made from camera RAWs (NEF and DNG from the
+sample corpus, developed to 16 bits, about 2 to 5 megapixels, cjpeg 3.0.4
+`-precision 12 -quality 90`, baseline, optimized and progressive), 350 KB
+to 4 MB each, zpaq-std + PJA is 0.18 points behind 7-Zip + PJA, and
+nothing else takes them. On the arithmetic-coded and generated sets, whose
+files are variants of a few images, both keep each image about once: 16
+to 18% of the input, where Aqueous writes 34 to 86%. zpaq-std + PJA writes
+stream version 7, as the command does, and keeps a codec's files in one
+block: on JPEG it is 0.2 to 1.5 points behind 7-Zip + PJA, 2.1 to 3.6
+times slower to write and up to 2 times slower to extract; what it spends
+buys an archive any zpaq can extract without the plugin, through the ZPAQL
+decoder each block carries. Aqueous is 4 to 18 times faster than 7-Zip +
+PJA to write.
 
-No other recompressor takes JPEG 2000. On 113 real JPEG 2000 codestreams (150 MB from the Internet Archive, the Library of Congress, OSGeo, Helioviewer, Sentinel-2 and DICOM; one tar for the general-purpose compressors, every file compared after extraction), on 06/11/2026:
+### zpaq-std, fast and strong
 
-| | size | saved |
-|---|---|---|
-| bzip2 -9 | 100.18% | it grows |
-| bzip3 -b 511 | 100.05% | it grows |
-| zip -9 | 99.81% | 0.19% |
-| gzip -9 | 99.80% | 0.20% |
-| xz -9e | 99.78% | 0.22% |
-| 7-Zip -mx=9 (LZMA2) | 99.76% | 0.24% |
-| zstd --ultra -22 | 99.72% | 0.28% |
-| brotli -q 11 -w 24 | 99.67% | 0.33% |
-| zpaq -m5 | 99.56% | 0.44% (18 min to write) |
-| **PJA 0.9.6** | **91.58%** | **8.42%** |
+The same runs with zpaq-std's fast method, `-m1`, and its strong one,
+`-m5`, each with and without `-sa`.
+
+| set | `-sa -m1` | `-m1` | `-sa -m5` | `-m5` |
+|---|---|---|---|---|
+| photos (151) | 72.87%, 18.8 / 5.7 s | 99.29%, 0.8 / 0.4 s | 72.82%, 32.4 / 5.8 s | 94.58%, 320 / 316 s |
+| corpus (78) | 68.36%, 15.0 / 2.7 s | 86.67%, 1.0 / 0.5 s | 68.36%, 14.4 / 2.8 s | 80.07%, 140 / 134 s |
+| MPO (6) | 73.75%, 15.2 / 4.0 s | 100.06%, 0.3 / 0.2 s | 73.66%, 17.1 / 4.4 s | 95.23%, 196 / 251 s |
+| arithmetic-coded (244) | 18.10%, 5.4 / 0.9 s | 81.57%, 0.2 / 0.2 s | 18.10%, 5.6 / 0.9 s | 73.13%, 24.8 / 25.4 s |
+| generated (640) | 16.94%, 6.3 / 1.7 s | 76.81%, 0.5 / 0.5 s | 16.94%, 6.0 / 1.7 s | 62.65%, 80.2 / 74.6 s |
+| 12-bit, small (10) | 95.82%, 0.2 / 0.0 s | 95.56%, 0.0 / 0.0 s | 93.16%, 0.6 / 0.3 s | 92.42%, 0.4 / 0.3 s |
+| 12-bit from RAWs (12) | 84.98%, 12.3 / 3.0 s | 100.07%, 0.2 / 0.2 s | 84.98%, 11.6 / 3.0 s | 98.61%, 128 / 128 s |
+| lossless JPEG (36) | 25.08%, 0.4 / 0.2 s | 97.82%, 0.0 / 0.0 s | 25.08%, 0.3 / 0.2 s | 95.93%, 1.4 / 1.4 s |
+| JPEG 2000 (113 codestreams, 150 MB) | 92.51%, 129 / 97 s | 100.06%, 0.6 / 0.4 s | 92.44%, 130 / 99 s | 99.62%, 221 / 222 s |
+| mixed (97, 38 MB) | 71.15%, 7.2 / 1.9 s | 82.96%, 1.0 / 0.4 s | 63.22%, 41.1 / 41.8 s | 73.54%, 155 / 146 s |
+
+On the sets that are all JPEG or JPEG 2000 the method hardly matters with
+`-sa`: PJA takes nearly every file, and `-sa -m1` and `-sa -m5` stay
+within 0.1 points of each other (all but the small 12-bit set, whose files
+go to the method). Without `-sa`, `-m5` saves 2 to 14 points over `-m1`
+on JPEG but takes 100 to 650 times as long, and it is still 12 to 71
+points behind `-sa -m1`. On the mixed folder the method
+decides the rest: `-sa -m1` 71.15% in 7.2 / 1.9 s, `-sa -m5` 63.22% in
+41 / 42 s. PJA's part is about the same with either method (11.8 points
+with `-m1`, 10.3 with `-m5`).
 
 By source, with PJA: Internet Archive book pages 17% (scanned 1-bit pages alone about 70%, the pixels through a bitonal model, better than JBIG1's 64.6%), OSGeo 9.8%, Library of Congress 9.4%, Helioviewer 6.9%, Sentinel-2 7%, DICOM 6.2%. The codec's notes (doc/CODEC.md, the JPEG 2000 stages) have the details, the per-encoder rules and the speeds.
 
@@ -131,7 +150,9 @@ By source, with PJA: Internet Archive book pages 17% (scanned 1-bit pages alone 
 
 - **The sets.** Photos: 151 camera JPEGs. Corpus: the 78 JPEGs of a
   public corpus of sample files, of every kind and encoder. MPO: 6 MPO
-  files (stereo pairs). 244 arithmetic-coded JPEGs; 640 JPEGs made from 12
+  files (stereo pairs). Mixed: 40 of the photos (18 MB) among 57 files of
+  other kinds from the same corpus (20 MB: 12 text, 12 documents, 12 audio,
+  12 3D models, 5 fonts, 4 executables). 244 arithmetic-coded JPEGs; 640 JPEGs made from 12
   small images by several encoders and settings (sizes, subsampling,
   quality, progressive, restarts); 10 small 12-bit JPEGs (2 from the corpus, 8
   made with libjpeg-turbo); 12 12-bit JPEGs of real size, made with
@@ -149,7 +170,7 @@ By source, with PJA: Internet Archive book pages 17% (scanned 1-bit pages alone 
 - **Not compared:** JPEG-LS, which none of the others takes (PJA: 84.4% on
   16 JPEG-LS photos), and other formats.
 
-The scripts are `vs3.py` and `vs4.py` (compressors) and `arch10.sh` (archivers) in the
+The scripts are `vs3.py` and `vs4.py` (compressors) and `arch11.sh` (archivers) in the
 author's lab; the codec's own measurements,
 and everything tried along the way, are in
 [doc/CODEC.md](https://github.com/YadeWira/PJA/blob/main/doc/CODEC.md).
