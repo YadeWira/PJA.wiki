@@ -76,8 +76,8 @@ codec's card lists the methods, the best first:
 | format | `fallback_ma` | `fallback_m` |
 |---|---|---|
 | JPEG | `flzma2:10,uflzma2:11,lzma:9,lz:9,zstd:19` | `3,4,5,2,1` |
-| JPEG-LS | `flzma2:10,uflzma2:11,lz6:15,zstd:19,lzma:9` | `3,4,5,2,1` |
-| JPEG 2000 | `zstd:19,deflate:12,zxc:7,flzma2:10,lz6:15` | `1,2,3,4,5` |
+| JPEG-LS | `flzma2:10,uflzma2:11,lz6hc:15,zstd:19,lzma:9` | `3,4,5,2,1` |
+| JPEG 2000 | `zstd:19,deflate:12,zxc:7,flzma2:10,lz6hc:15` | `1,2,3,4,5` |
 
 Chosen from 22 methods on files the plugin does not take (cut short, or
 small): `-m5` is the smallest on JPEG (88.7% against flzma2's 91.0%) but

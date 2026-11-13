@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.11](https://github.com/YadeWira/PJA/releases/tag/v0.9.11) | 2026-11-13 | Windows: what pja prints is UTF-8 and every character shows on a console (names outside the console's code page came out as "?"); +rcmd lists name lz6hc:15 (zpaq-std 2.10.0 renamed it); formats unchanged |
 | [0.9.10](https://github.com/YadeWira/PJA/releases/tag/v0.9.10) | 2026-11-13 | the 7-Zip plugin follows -mmt when extracting (7-Zip gives the thread count to LZMA2 alone, so PJA read it only when compressing); archivers re-measured with zpaq-std 2.9.0; formats, the command and the 31 zpaq-std codecs unchanged |
 | [0.9.9](https://github.com/YadeWira/PJA/releases/tag/v0.9.9) | 2026-11-12 | zpaq-std 2.9.0's +rcmd: detect 2 and recommended methods for the files a codec does not take (79.63% against 80.32% on a mixed folder with -m1); BLAKE3 from pBLAKE3 v0.2.0 (same hash; AVX2, AVX-512, NEON); x --keep-corrupt keeps the output when the declared size is damaged; formats and the 31 zpaq-std codecs unchanged |
 | [0.9.8](https://github.com/YadeWira/PJA/releases/tag/v0.9.8) | 2026-11-08 | the Windows libraries keep 16 bytes after each heap block (an over-read on 32-bit XP, found by PPA); CI keeps the Windows binaries; formats and the 31 zpaq-std codecs unchanged |

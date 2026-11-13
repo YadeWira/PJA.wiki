@@ -27,6 +27,9 @@ pja a --json *.jpg > out.jsonl      # one JSON object a file, then a summary
 
 On Windows `pja` expands `*` and `?` itself (neither `cmd` nor PowerShell
 does it for a program): `pja a photos\*.jpg` works there too.
+Names with any character work: they are read in UTF-16, and what `pja`
+prints shows every character on a console and is UTF-8 in a file or a pipe
+(since 0.9.11).
 
 ## Switches
 
