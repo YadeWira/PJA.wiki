@@ -38,6 +38,13 @@ goes into the archive by a second stream, with what repeats between files
 taken out (one image saved several times, progressive or not, gives the
 same coefficients). **Extracting needs the plugin too.**
 
+**Threads:** `-mmt` sets PJA's threads, compressing and, since 0.9.10,
+extracting too: 7-Zip tells only LZMA2 (or zstd) its thread count when
+extracting, so the plugin reads `-mmt` from 7-Zip's command line (`7z x
+-mmt=2 photos.7z`). Without `-mmt`, and from 7-Zip's window, PJA uses the
+processors, up to 8. The archive does not depend on the threads. Details:
+[doc/LIBRARY.md](https://github.com/YadeWira/PJA/blob/main/doc/LIBRARY.md).
+
 | set | 7-Zip + PJA | Aqueous | `pja` alone |
 |---|---|---|---|
 | 151 photos | **72.57%**, 10.9 / 5.6 s | 80.46%, 2.3 / 0.7 s | 72.61%, 10.8 / 5.3 s |
