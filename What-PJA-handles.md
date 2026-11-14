@@ -9,12 +9,15 @@
   thumbnails, the further images of an MPO (stereo pairs, panoramas),
   Ultra HDR gain maps
 - lossless JPEG (SOF3), 2 to 16 bits, every predictor, point transforms,
-  restarts
+  restarts; since 0.9.12, subsampled components and encoders whose
+  predictor wraps at 16 bits (the image modeled as they meant it), and as
+  bytes when that comes out smaller
 - the height given in a DNL segment
 - the oddities real encoders leave: extra restart markers, EOB runs cut by
   the table, data after the end, a DRI with no restart markers, and
   refinement scans whose EOB runs end sooner than libjpeg's, as
-  Photoshop's progressive JPEGs do (since 0.0.8)
+  Photoshop's progressive JPEGs do (since 0.0.8), and a sequential scan
+  whose header says Se = 0, as a DICOM encoder writes it (since 0.9.12)
 - since 0.5.0, repaired and the repairs kept: restart markers numbered
   wrong (Second Nature's slide shows) and stray bytes between a scan and
   the next marker (Xara); since 0.5.2, a scan that ends before its last
@@ -62,8 +65,7 @@ for raw bytes, and `pja a` says why (`as bytes: ...`). The JPEGs PJA does
 not take as images:
 
 - hierarchical JPEG (no encoder in use writes it)
-- lossless JPEG with arithmetic coding (SOF11), or with subsampled
-  components
+- lossless JPEG with arithmetic coding (SOF11)
 - JPEG-LS with a point transform, or with subsampled components in sample
   interleave
 - JPEG 2000 Part 2 codestreams, and damaged ones
