@@ -11,7 +11,9 @@
 - lossless JPEG (SOF3), 2 to 16 bits, every predictor, point transforms,
   restarts; since 0.9.12, subsampled components and encoders whose
   predictor wraps at 16 bits (the image modeled as they meant it), and as
-  bytes when that comes out smaller
+  bytes when that comes out smaller; since 0.9.13, its samples may be
+  predicted by a blend of eight predictors (CT series: about 3.5 points
+  smaller)
 - the height given in a DNL segment
 - the oddities real encoders leave: extra restart markers, EOB runs cut by
   the table, data after the end, a DRI with no restart markers, and
@@ -32,6 +34,9 @@
 - 2 to 16 bits, lossless and near-lossless, every interleave mode
 - subsampled components (no interleave, or line interleave without
   restarts)
+- since 0.9.13, the samples of a lossless image may be predicted by a
+  blend of eight predictors, each weighted by its recent error, when that
+  is smaller (CT series: 92.18 -> 89.97%)
 
 **JPEG 2000** (since 0.9.5: JP2, JPX, JPM, Motion JPEG 2000, JPH and raw
 codestreams, `.jp2`, `.j2k`, `.j2c`, `.jpx`, `.mj2`...)
