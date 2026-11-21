@@ -2,13 +2,14 @@
 
 Every [release](https://github.com/YadeWira/PJA/releases/latest) carries
 the `pja` command for six platforms, each built and tested by CI on that
-platform:
+platform, and a static arm64 build for Android:
 
 | platform | archive | notes |
 |---|---|---|
 | Linux x86-64 | `pja-VERSION-linux-x86_64.tar.gz` | glibc 2.34 or later |
 | Linux x86 (32-bit) | `pja-VERSION-linux-x86.tar.gz` | glibc 2.34 or later |
 | Linux arm64 | `pja-VERSION-linux-arm64.tar.gz` | glibc 2.34 or later |
+| Linux arm64, static; Android (Termux) | `pja-VERSION-linux-arm64-static.tar.gz` | since 0.9.14; any C library (musl inside) |
 | macOS arm64 (Apple silicon) | `pja-VERSION-macos-arm64.tar.gz` | not signed, see below |
 | Windows x64 | `pja-VERSION-windows-x64.zip` | Windows 7 and later |
 | Windows x86 (32-bit) | `pja-VERSION-windows-x86.zip` | Windows XP and later |
@@ -17,6 +18,11 @@ Each archive holds `pja` (`pja.exe` on Windows), the README, the license,
 NOTICE and the command's manual (`CLI.md`). Unpack it and put `pja`
 somewhere on your `PATH`; there is nothing else to install. `pja selftest`
 then checks the binary on this processor.
+
+On Android, unpack the static build inside Termux's home (Android does not
+run programs from shared storage) and run `./pja selftest`. The other Linux
+builds cannot run there: Android's seccomp filter kills a process that calls
+`set_robust_list` or `rseq`, as glibc's startup always does.
 
 The same release has, for each platform, the zpaq-std plugin
 (`pja-VERSION-zpaqstd-plugin-*`, see [[The zpaq-std plugin|The-zpaq-std-plugin]])

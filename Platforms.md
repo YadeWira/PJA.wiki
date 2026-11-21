@@ -4,6 +4,7 @@
 |---|---|---|
 | Linux | x86-64 | built and tested in CI, the two full suites included; developed here |
 | Linux | AArch64 | built and tested in CI; streams byte-identical to x86-64 |
+| Linux and Android (Termux) | AArch64, static (musl) | since 0.9.14; built and tested in CI, `.pja` byte-identical to the dynamic build's; checked on Android 11 |
 | Linux | x86 (32-bit) | built and tested in CI; streams byte-identical to x86-64 |
 | macOS | arm64 (Apple silicon) | built and tested in CI; streams byte-identical to x86-64 |
 | Windows (7 and later) | x86-64 | built and tested in CI; also validated in Windows 10 and Windows 7 VMs |
@@ -20,7 +21,9 @@ Every [release](https://github.com/YadeWira/PJA/releases/latest) carries, for ea
 (`pja-VERSION-PLATFORM`), the zpaq-std plugin (`pja-VERSION-zpaqstd-plugin-PLATFORM`)
 and libpja with the 7-Zip codec (`pja-VERSION-lib-PLATFORM`),
 built and checked by CI on that platform (`.github/workflows/release.yml`),
-with `SHA256SUMS`. The Linux builds need glibc 2.34 or later. The macOS
+with `SHA256SUMS`, and, for Linux arm64, a static build
+(`pja-VERSION-linux-arm64-static`, `scripts/static-musl.sh`). The Linux
+builds need glibc 2.34 or later, except the static one. The macOS
 ones are not signed: after unpacking, `xattr -d com.apple.quarantine pja`
 lets Gatekeeper run it.
 
