@@ -2,7 +2,7 @@
 
 Every [release](https://github.com/YadeWira/PJA/releases/latest) carries
 the `pja` command for six platforms, each built and tested by CI on that
-platform, and a static arm64 build for Android:
+platform, and static ARM builds (arm64 and 32-bit) for Android:
 
 | platform | archive | notes |
 |---|---|---|
@@ -10,6 +10,7 @@ platform, and a static arm64 build for Android:
 | Linux x86 (32-bit) | `pja-VERSION-linux-x86.tar.gz` | glibc 2.34 or later |
 | Linux arm64 | `pja-VERSION-linux-arm64.tar.gz` | glibc 2.34 or later |
 | Linux arm64, static; Android (Termux) | `pja-VERSION-linux-arm64-static.tar.gz` | since 0.9.14; any C library (musl inside) |
+| Linux armv7 (32-bit ARM), static; Android (Termux) | `pja-VERSION-linux-armv7-static.tar.gz` | since 0.9.15; any C library (musl inside); for 32-bit phones and TV boxes |
 | macOS arm64 (Apple silicon) | `pja-VERSION-macos-arm64.tar.gz` | not signed, see below |
 | Windows x64 | `pja-VERSION-windows-x64.zip` | Windows 7 and later |
 | Windows x86 (32-bit) | `pja-VERSION-windows-x86.zip` | Windows XP and later |

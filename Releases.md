@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.15](https://github.com/YadeWira/PJA/releases/tag/v0.9.15) | 2026-11-28 | a static linux-armv7 build (32-bit ARM, musl; Android too); `pjaembed`, libpja's calls as a FreePascal unit; `pja a`/`x` refuse an output that is its own input, even with `-f`; streams, `.pja` and plugins unchanged |
 | [0.9.14](https://github.com/YadeWira/PJA/releases/tag/v0.9.14) | 2026-11-20 | a static linux-arm64 build (musl) that also runs on Android in Termux; streams, `.pja` and plugins unchanged |
 | [0.9.13](https://github.com/YadeWira/PJA/releases/tag/v0.9.13) | 2026-11-15 | lossless JPEG and JPEG-LS samples predicted by a blend of eight predictors when smaller (MODEL_BLEND; CT series as JPEG-LS 92.18 -> 89.97%, as lossless JPEG 60.64 -> 57.16%); the 31 zpaq-std codecs' streams and ZPAQL unchanged |
 | [0.9.12](https://github.com/YadeWira/PJA/releases/tag/v0.9.12) | 2026-11-14 | lossless JPEG with subsampled components (T.81's O1: 85.96 -> 65.11%) and with a predictor that wraps at 16 bits (a CT slice: stored -> 80.94%; stream version 6, WRAP), and as bytes when smaller (pydicom's: 66 -> 28.5%); a sequential scan with Se = 0 (90.29 -> 65.72%); the 31 zpaq-std codecs' streams and ZPAQL unchanged |
