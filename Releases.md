@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.16](https://github.com/YadeWira/PJA/releases/tag/v0.9.16) | 2026-12-11 | repairing a cut JPEG decodes from the cut (a 2.5 MB photo cut at 40%: 180 -> 7 s; the same `.pja`); with threads, a JPEG with a large trailer starts its bands before the trailer is decoded (a 7.7 MB photo: 1.74 -> 1.21 s on 16 threads); `--threads 4` says to write `--threads=4`; streams, `.pja` and plugins unchanged |
 | [0.9.15](https://github.com/YadeWira/PJA/releases/tag/v0.9.15) | 2026-11-28 | a static linux-armv7 build (32-bit ARM, musl; Android too); `pjaembed`, libpja's calls as a FreePascal unit; `pja a`/`x` refuse an output that is its own input, even with `-f`; streams, `.pja` and plugins unchanged |
 | [0.9.14](https://github.com/YadeWira/PJA/releases/tag/v0.9.14) | 2026-11-20 | a static linux-arm64 build (musl) that also runs on Android in Termux; streams, `.pja` and plugins unchanged |
 | [0.9.13](https://github.com/YadeWira/PJA/releases/tag/v0.9.13) | 2026-11-15 | lossless JPEG and JPEG-LS samples predicted by a blend of eight predictors when smaller (MODEL_BLEND; CT series as JPEG-LS 92.18 -> 89.97%, as lossless JPEG 60.64 -> 57.16%); the 31 zpaq-std codecs' streams and ZPAQL unchanged |
