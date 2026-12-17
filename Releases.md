@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.18](https://github.com/YadeWira/PJA/releases/tag/v0.9.18) | 2026-12-17 | `pja preview`: the camera's own preview (MPF large thumbnail, else EXIF thumbnail) out of a `.pja` without decoding the photo, 0.20-0.53 s where `x` takes 2.6-8.2 s; works on every existing `.pja`; streams, `.pja`, `a`/`x`, libpja and zpaq-std plugin unchanged |
 | [0.9.17](https://github.com/YadeWira/PJA/releases/tag/v0.9.17) | 2026-12-17 | 7-Zip filter: raw runs over 256 KiB go out whole (record 04, up to 64 MiB), so a filter after PJA (`-m0=PJA -m1=PMPA`) no longer gets them cut; a PDF of JPEGs + MP3s: 54,209,360 -> 53,901,935, as each type apart; reads every older archive, an older PJA refuses the new ones ("Unsupported Method"); streams, `.pja` and zpaq-std plugin unchanged |
 | [0.9.16](https://github.com/YadeWira/PJA/releases/tag/v0.9.16) | 2026-12-11 | repairing a cut JPEG decodes from the cut (a 2.5 MB photo cut at 40%: 180 -> 7 s; the same `.pja`); with threads, a JPEG with a large trailer starts its bands before the trailer is decoded (a 7.7 MB photo: 1.74 -> 1.21 s on 16 threads); `--threads 4` says to write `--threads=4`; streams, `.pja` and plugins unchanged |
 | [0.9.15](https://github.com/YadeWira/PJA/releases/tag/v0.9.15) | 2026-11-28 | a static linux-armv7 build (32-bit ARM, musl; Android too); `pjaembed`, libpja's calls as a FreePascal unit; `pja a`/`x` refuse an output that is its own input, even with `-f`; streams, `.pja` and plugins unchanged |
