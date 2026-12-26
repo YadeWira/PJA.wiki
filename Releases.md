@@ -5,6 +5,7 @@ Every release, its binaries and their checksums are on the
 
 | version | date | what changed |
 |---|---|---|
+| [0.9.24](https://github.com/YadeWira/PJA/releases/tag/v0.9.24) | 2026-12-26 | On Linux, libpja, its 7-Zip plugin and the zpaq-std plugin return an error when memory runs out, where they could end the whole program; same bytes, same speed |
 | [0.9.23](https://github.com/YadeWira/PJA/releases/tag/v0.9.23) | 2026-12-26 | Less memory in zpaq-std's `-sa` (28 photos, add `-t4`: 1.02 to 0.86 GB) and in the `pja` command with several threads; on Windows, `-f` no longer replaces the input when the output is the same file under another name; same bytes |
 | [0.9.22](https://github.com/YadeWira/PJA/releases/tag/v0.9.22) | 2026-12-23 | Less memory to extract (zpaq-std `-sa -t16`, 28 photos: 1.06 to 0.65 GB); lossless JPEG 2000 compresses faster where its pixels win; built with FreePascal 3.2.4; same bytes |
 | [0.9.21](https://github.com/YadeWira/PJA/releases/tag/v0.9.21) | 2026-12-22 | The zpaq-std plugin compresses in about half the memory (28 photos, `-t16`: 2.24 to 1.18 GB): threads that ended left their models' tables behind; same bytes |
