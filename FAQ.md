@@ -6,9 +6,10 @@ you compressed, metadata and all. `pja a` checks it before writing, and
 `pja x` checks the size and a BLAKE3 hash before writing.
 
 **Can I open a `.pja` made on another computer?**
-Yes. The streams are the same bytes on Linux, macOS and Windows, 32 or 64
-bits, with or without assembly, with any number of threads; CI compares
-them on all six platforms.
+Yes. The streams are the same bytes on Linux and Windows, 32 or 64 bits,
+with or without assembly, with any number of threads; CI compares them on
+five platforms. macOS should give the same bytes, but it is not tested at
+each version ([[Platforms]]).
 
 **What if a file is not a JPEG PJA understands?**
 It still goes through, with a model for raw bytes, and `pja a` tells you

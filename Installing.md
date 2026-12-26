@@ -1,8 +1,9 @@
 # Installing
 
 Every [release](https://github.com/YadeWira/PJA/releases/latest) carries
-the `pja` command for six platforms, each built and tested by CI on that
-platform, and static ARM builds (arm64 and 32-bit) for Android:
+the `pja` command for five platforms, each built and tested by CI on that
+platform, and static ARM builds (arm64 and 32-bit) for Android.
+macOS support is theoretical ([[Platforms]]):
 
 | platform | archive | notes |
 |---|---|---|
@@ -11,7 +12,7 @@ platform, and static ARM builds (arm64 and 32-bit) for Android:
 | Linux arm64 | `pja-VERSION-linux-arm64.tar.gz` | glibc 2.34 or later |
 | Linux arm64, static; Android (Termux) | `pja-VERSION-linux-arm64-static.tar.gz` | since 0.9.14; any C library (musl inside) |
 | Linux armv7 (32-bit ARM), static; Android (Termux) | `pja-VERSION-linux-armv7-static.tar.gz` | since 0.9.15; any C library (musl inside); for 32-bit phones and TV boxes |
-| macOS arm64 (Apple silicon) | `pja-VERSION-macos-arm64.tar.gz` | not signed, see below |
+| macOS arm64 (Apple silicon) | `pja-VERSION-macos-arm64.tar.gz` | not in every release, not tested; not signed, see below |
 | Windows x64 | `pja-VERSION-windows-x64.zip` | Windows 7 and later |
 | Windows x86 (32-bit) | `pja-VERSION-windows-x86.zip` | Windows XP and later |
 
@@ -44,7 +45,8 @@ On Windows, `Get-FileHash pja-VERSION-windows-x64.zip` in PowerShell (or
 
 ## macOS
 
-The binaries are not signed, so Gatekeeper stops the first run. After
+macOS support is theoretical: a release may come without a macOS build, and
+versions are not tested there. The binaries are not signed, so Gatekeeper stops the first run. After
 unpacking:
 
 ```sh

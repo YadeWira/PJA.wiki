@@ -4,8 +4,8 @@
 loss: a photo shrinks by about a quarter, a JPEG 2000 codestream by about
 8% (HTJ2K 11%, scanned 1-bit pages 70%), and `pja x` gives back the
 original **byte for byte**. It is written in FreePascal, with the coefficient model's core in C and
-some x86-64 assembly, and no libraries; it runs on Linux, macOS and
-Windows (XP and later). PJA is the successor of
+some x86-64 assembly, and no libraries; it runs on Linux and
+Windows (XP and later); macOS support is theoretical. PJA is the successor of
 [packJPG](https://github.com/YadeWira/packJPG): a new codec and format of
 its own, not compatible with `.pjg`.
 
